@@ -5,7 +5,6 @@ columnas, formulario por campos y notas abreviadas (`c/8h`, `VO`, `#21`), con lo
 una foto (letras cambiadas, tildes perdidas, espacios comidos).
 """
 
-import csv
 import random
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -15,7 +14,9 @@ from .tokens import tokenize
 
 Piece = tuple[str, str]  # (texto, entidad u "O")
 
-CATALOG = Path(__file__).parents[3] / "catalogs" / "medicines.csv"
+# Nombres con los que se entrenó el modelo. Van aparte de catalogs/, que cambia con cada edición oficial:
+# con otra lista, las medidas publicadas en el README ya no se podrían repetir.
+TRAINING_NAMES = Path(__file__).with_name("drugs.txt")
 
 EXTRA_DRUGS = [
     "acemetacina",
@@ -198,8 +199,7 @@ class Example:
 
 
 def catalog_drugs() -> list[str]:
-    with CATALOG.open(encoding="utf-8") as file:
-        return [row["name"] for row in csv.DictReader(file)]
+    return TRAINING_NAMES.read_text(encoding="utf-8").splitlines()
 
 
 def split_drugs(seed: int = 11) -> tuple[list[str], list[str]]:
