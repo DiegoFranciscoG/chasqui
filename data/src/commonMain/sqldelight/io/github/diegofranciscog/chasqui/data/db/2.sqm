@@ -1,0 +1,11 @@
+-- Bitácora de lo compartido: a quién le mostró la ficha, cuándo, y cómo anular un enlace.
+CREATE TABLE share_event (
+    id TEXT NOT NULL PRIMARY KEY,
+    channel TEXT NOT NULL CHECK (channel IN ('QR', 'LINK')),
+    created_at INTEGER NOT NULL,
+    expires_at INTEGER,
+    revoked_at INTEGER,
+    ciphertext BLOB NOT NULL
+);
+
+CREATE INDEX share_event_created ON share_event (created_at);

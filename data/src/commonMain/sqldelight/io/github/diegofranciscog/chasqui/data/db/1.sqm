@@ -1,0 +1,17 @@
+-- Ficha del paciente. Cada fila guarda un recurso cifrado con AES-256-GCM; solo quedan en claro el tipo y la fecha
+-- de cambio, que hacen falta para ordenar sin abrir todo.
+CREATE TABLE record (
+    id TEXT NOT NULL PRIMARY KEY,
+    kind TEXT NOT NULL CHECK (kind IN ('PERSON', 'ANSWERS', 'SETTINGS', 'ALLERGY', 'MEDICATION', 'CONDITION', 'RESULT', 'IMMUNIZATION')),
+    ciphertext BLOB NOT NULL,
+    updated_at INTEGER NOT NULL
+);
+
+CREATE INDEX record_kind ON record (kind);
+
+-- Clave con la que el teléfono firma sus tarjetas. Hay una sola.
+CREATE TABLE signing_key (
+    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),
+    private_ciphertext BLOB NOT NULL,
+    public_raw BLOB NOT NULL
+);

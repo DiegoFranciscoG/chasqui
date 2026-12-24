@@ -10,6 +10,7 @@ allprojects { group = "io.github.diegofranciscog.chasqui" }
 
 dependencies {
     kover(project(":core"))
+    kover(project(":data"))
 }
 
 kover {

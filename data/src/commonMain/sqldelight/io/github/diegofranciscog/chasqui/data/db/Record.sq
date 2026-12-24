@@ -1,0 +1,14 @@
+selectAll:
+SELECT id, kind, ciphertext FROM record ORDER BY updated_at, id;
+
+selectKind:
+SELECT kind FROM record WHERE id = ?;
+
+save:
+INSERT OR REPLACE INTO record (id, kind, ciphertext, updated_at) VALUES (?, ?, ?, ?);
+
+delete:
+DELETE FROM record WHERE id = ?;
+
+deleteAll:
+DELETE FROM record;

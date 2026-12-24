@@ -1,0 +1,8 @@
+select:
+SELECT private_ciphertext, public_raw FROM signing_key WHERE id = 1;
+
+insert:
+INSERT OR IGNORE INTO signing_key (id, private_ciphertext, public_raw) VALUES (1, ?, ?);
+
+deleteAll:
+DELETE FROM signing_key;
