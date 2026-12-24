@@ -1,0 +1,168 @@
+openapi: 3.1.0
+info:
+  title: Servidor de enlaces de chasqui
+  version: 1.0.0
+  summary: Guarda fichas de salud ya cifradas y las entrega a quien tenga el enlace.
+  description: |
+    La lectura (`POST /m/{id}`) sigue SMART Health Links. Crear, consultar y anular enlaces es propio de chasqui,
+    porque el estándar no lo define. El servidor nunca recibe la clave: viaja en el enlace, que solo tienen
+    el paciente y a quien se lo muestra.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://localhost:8080
+paths:
+  /health:
+    get:
+      summary: Dice si el servidor y su base de datos responden
+      operationId: health
+      responses:
+        '200': { description: Todo en orden }
+        '503': { description: No hay conexión con la base de datos }
+  /api/links:
+    post:
+      summary: Guarda un archivo cifrado y crea su enlace
+      operationId: createLink
+      description: Hasta 10 por minuto desde la misma dirección.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateLink' }
+      responses:
+        '201':
+          description: Enlace creado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CreatedLink' }
+        '400': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+        '415': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+    get:
+      summary: Muestra quién abrió el enlace
+      operationId: linkActivity
+      security: [{ manageToken: [] }]
+      responses:
+        '200':
+          description: Vencimiento, intentos que quedan y accesos
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LinkActivity' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      summary: Anula el enlace y borra el archivo
+      operationId: revokeLink
+      security: [{ manageToken: [] }]
+      responses:
+        '204': { description: Borrado }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /m/{id}:
+    post:
+      summary: Entrega el archivo cifrado (manifiesto de SMART Health Links)
+      operationId: openLink
+      description: Hasta 30 por minuto desde la misma dirección. Cada código equivocado gasta uno de los 10 intentos.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, minLength: 43, maxLength: 43 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ManifestRequest' }
+      responses:
+        '200':
+          description: Archivo cifrado, incluido en la respuesta
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Manifest' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401':
+          description: Falta el código de acceso o no es correcto
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [remainingAttempts]
+                properties:
+                  remainingAttempts: { type: integer, minimum: 0, maximum: 10 }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    manageToken:
+      type: http
+      scheme: bearer
+      description: Código de control que se entrega una sola vez, al crear el enlace.
+  responses:
+    Error:
+      description: Explicación en español
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: { type: string }
+  schemas:
+    CreateLink:
+      type: object
+      required: [ciphertext, contentType]
+      properties:
+        ciphertext:
+          type: string
+          maxLength: 1000000
+          description: JWE compacto con cifrado directo (`dir` y `A256GCM`).
+        contentType:
+          type: string
+          enum: ['application/fhir+json;fhirVersion=4.0.1', 'application/fhir+json', 'application/smart-health-card']
+        expiresInSeconds: { type: integer, minimum: 300, maximum: 2592000, default: 86400 }
+        passcode: { type: string, minLength: 4, maxLength: 64 }
+    CreatedLink:
+      type: object
+      required: [manifestUrl, manageUrl, manageToken, expiresAt]
+      properties:
+        manifestUrl: { type: string, format: uri }
+        manageUrl: { type: string, format: uri }
+        manageToken: { type: string }
+        expiresAt: { type: string, format: date-time }
+    ManifestRequest:
+      type: object
+      required: [recipient]
+      properties:
+        recipient: { type: string, description: Quién abre la ficha. Lo verá el paciente. }
+        passcode: { type: string }
+        embeddedLengthMax: { type: integer }
+    Manifest:
+      type: object
+      required: [status, files]
+      properties:
+        status: { type: string, const: finalized }
+        files:
+          type: array
+          items:
+            type: object
+            required: [contentType, embedded]
+            properties:
+              contentType: { type: string }
+              embedded: { type: string, description: JWE compacto }
+    LinkActivity:
+      type: object
+      required: [expiresAt, remainingAttempts, accesses]
+      properties:
+        expiresAt: { type: string, format: date-time }
+        remainingAttempts: { type: integer }
+        accesses:
+          type: array
+          items:
+            type: object
+            required: [recipient, granted, accessedAt]
+            properties:
+              recipient: { type: string }
+              granted: { type: boolean }
+              accessedAt: { type: string, format: date-time }

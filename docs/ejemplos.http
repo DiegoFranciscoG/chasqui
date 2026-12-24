@@ -1,0 +1,38 @@
+### Colección para IntelliJ, Android Studio o la extensión REST Client de VS Code.
+### Levanta antes el servidor: docker compose up --build
+@servidor = http://localhost:8080
+
+### Estado
+GET {{servidor}}/health
+
+### Crear un enlace. El archivo de ejemplo tiene la forma correcta, pero no contiene una ficha.
+# @name crear
+POST {{servidor}}/api/links
+Content-Type: application/json
+
+{
+  "ciphertext": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..AAAAAAAAAAAAAAAA.ZWplbXBsbw.AAAAAAAAAAAAAAAAAAAAAA",
+  "contentType": "application/fhir+json;fhirVersion=4.0.1",
+  "expiresInSeconds": 3600,
+  "passcode": "capuli"
+}
+
+### Abrir con un código equivocado: responde 401 y cuántos intentos quedan
+POST {{crear.response.body.manifestUrl}}
+Content-Type: application/json
+
+{ "recipient": "Dra. Vera, Centro de Salud 1", "passcode": "otro" }
+
+### Abrir con el código correcto
+POST {{crear.response.body.manifestUrl}}
+Content-Type: application/json
+
+{ "recipient": "Dra. Vera, Centro de Salud 1", "passcode": "capuli" }
+
+### Ver quién lo abrió
+GET {{servidor}}/api/links
+Authorization: Bearer {{crear.response.body.manageToken}}
+
+### Anular el enlace
+DELETE {{servidor}}/api/links
+Authorization: Bearer {{crear.response.body.manageToken}}
