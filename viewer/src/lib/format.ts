@@ -8,6 +8,7 @@ import type {
   Opened,
   Person,
   SafetyAlert,
+  SafetyReport,
 } from './core';
 
 const MONTHS = [
@@ -32,6 +33,9 @@ export function spokenDate(iso: string): string {
   const name = MONTHS[Number(month) - 1];
   return day ? `${Number(day)} de ${name} de ${year}` : `${name} de ${year}`;
 }
+
+/** `en 2014`, `en mayo de 2014` o `el 14 de mayo de 2014`. */
+export const spokenWhen = (iso: string): string => `${iso.length === 10 ? 'el' : 'en'} ${spokenDate(iso)}`;
 
 export function age(birthDate: string, today: Date): number {
   const [year = 0, month = 1, day = 1] = birthDate.split('-').map(Number);
@@ -60,6 +64,7 @@ export interface Line {
   code: string | null;
   strong: boolean;
   past: boolean;
+  report?: { text: string; url: string };
 }
 
 export interface Section {
@@ -89,6 +94,16 @@ const medicationLine = (item: Medication): Line => ({
   strong: false,
   past: !item.active,
 });
+
+const reportOf = (report: SafetyReport | undefined): Pick<Line, 'report'> =>
+  report
+    ? {
+        report: {
+          text: `ARCSA publicó ${spokenWhen(report.date)} un reporte de seguridad: ${report.title}`,
+          url: report.url,
+        },
+      }
+    : {};
 
 const conditionLine = (item: Condition): Line => ({
   id: item.id,
@@ -134,7 +149,9 @@ export function sections(opened: Opened): Section[] {
     {
       id: 'medications',
       title: 'Medicinas',
-      lines: opened.medications.map(medicationLine).toSorted((a, b) => Number(a.past) - Number(b.past)),
+      lines: opened.medications
+        .map((item) => ({ ...medicationLine(item), ...reportOf(opened.reports[item.id]) }))
+        .toSorted((a, b) => Number(a.past) - Number(b.past)),
       empty: empty(opened.medicationKnowledge, 'Dice que no toma medicinas.'),
     },
     {

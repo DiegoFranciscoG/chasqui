@@ -1,24 +1,22 @@
 <script lang="ts">
-import { onMount } from 'svelte';
 import cover from '../../../art/portada.webp?url';
-import { type Drawing, demoCard, drawCard } from '../lib/core';
+import type { InstalledCatalog, Suggestion } from '../lib/core';
+import { spokenDate, spokenWhen } from '../lib/format';
+import Search from './Search.svelte';
 
 interface Props {
   failure: string | null;
   busy: boolean;
+  /** Última lista oficial; null mientras llega o si no hay internet. */
+  catalog: InstalledCatalog | null;
+  onWrite: (first: Suggestion | null) => void;
   onScan: () => void;
   onPhoto: (photo: Blob) => void;
   onText: (text: string) => void;
 }
-let { failure, busy, onScan, onPhoto, onText }: Props = $props();
+let { failure, busy, catalog, onWrite, onScan, onPhoto, onText }: Props = $props();
 let pasted = $state('');
-let demo = $state<{ code: string; drawing: Drawing } | null>(null);
 let input: HTMLInputElement;
-
-onMount(async () => {
-  const code = await demoCard();
-  demo = { code, drawing: drawCard(code) };
-});
 
 function choosePhoto() {
   const photo = input.files?.[0];
@@ -53,23 +51,45 @@ function choosePhoto() {
     </div>
   </section>
 
-  <section class="demo">
+  <section class="own">
     <div>
-      <h2>Rosa Elena no existe. Su código sí.</h2>
+      <h2>¿Y si el paciente eres tú?</h2>
       <p>
-        Tiene 68 años, toma cuatro medicinas y la penicilina le hincha la cara. Todo eso está en este cuadro, firmado hace un
-        momento por tu navegador. Ábrelo para ver cómo llega una ficha.
+        Empieza por una medicina que tomes. Este navegador arma tu código, lo firma y te lo da para guardar. No hay cuenta ni
+        registro, y lo que escribes no se envía a ningún lado.
       </p>
-      <button class="button" onclick={() => demo && onText(demo.code)} disabled={!demo || busy}>Abrir la ficha de Rosa Elena</button>
+      <button class="button" onclick={() => onWrite(null)}>Escribir mi ficha</button>
     </div>
-    <div class="code">
-      {#if demo}
-        <svg viewBox="-4 -4 {demo.drawing.size + 8} {demo.drawing.size + 8}" role="img" aria-label="Código QR de la ficha de ejemplo">
-          <path d={demo.drawing.path} shape-rendering="crispEdges" />
-        </svg>
+    <div class="start">
+      <Search id="first" kind="medicine" label="¿Qué medicina tomas?" help="Escribe las primeras letras" onPick={onWrite} />
+      {#if catalog?.medicines}
+        <p>
+          {catalog.medicines.count} medicinas del <a href={catalog.medicines.source.url}>Cuadro Nacional de Medicamentos Básicos</a>,
+          leído {spokenWhen(catalog.medicines.readOn)}.
+        </p>
       {/if}
     </div>
   </section>
+
+  {#if catalog?.reports}
+    <section class="reports">
+      <div>
+        <h2>Lo que ARCSA avisó de las medicinas</h2>
+        <p>
+          La agencia sanitaria publica reportes cuando aparece un riesgo nuevo. chasqui los busca cada día y pone el que corresponde
+          junto a la medicina de la ficha. Última lectura: {spokenDate(catalog.reports.readOn)}.
+        </p>
+      </div>
+      <ol>
+        {#each catalog.reports.items.slice(0, 5) as report (report.url)}
+          <li>
+            <span>{spokenDate(report.date)}</span>
+            <a href={report.url}>{report.title}</a>
+          </li>
+        {/each}
+      </ol>
+    </section>
+  {/if}
 
   <section class="trust">
     <h2>La firma dice que nadie lo cambió. No dice que sea cierto.</h2>
@@ -142,7 +162,7 @@ function choosePhoto() {
     flex-wrap: wrap;
     gap: 0.75rem;
   }
-  .demo {
+  .own {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: clamp(2rem, 6vw, 6rem);
@@ -151,25 +171,68 @@ function choosePhoto() {
     background: var(--crimson);
     color: #ffffff;
   }
-  .demo h2,
+  .own h2,
+  .reports h2,
   .trust h2 {
     font-size: clamp(2.1rem, 4.7vw, 4.5rem);
   }
-  .demo p {
+  .own p {
     max-width: 34rem;
     margin: 1.5rem 0 1.8rem;
     font-size: 1.15rem;
   }
-  .demo :focus-visible {
+  .own :focus-visible {
     outline-color: #ffffff;
   }
-  .code {
-    aspect-ratio: 1;
+  .start {
+    padding: clamp(1.4rem, 3vw, 2.4rem);
     background: #ffffff;
+    color: var(--black);
+    color-scheme: light;
+    --ink: var(--black);
+    --paper: #ffffff;
+    --panel: #f1efeb;
+    --soft: #5b524a;
+    --line: #d5cfc7;
   }
-  .code svg {
-    display: block;
-    width: 100%;
+  .start :global(label) {
+    font-size: 1.35rem;
+  }
+  .start p {
+    margin: 1.3rem 0 0;
+    font-size: 1rem;
+  }
+  .start :global(:focus-visible) {
+    outline-color: var(--crimson);
+  }
+  .reports {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    padding: clamp(3rem, 7vw, 6.5rem) clamp(1.25rem, 5vw, 5rem) 0;
+  }
+  .reports h2 {
+    font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+  }
+  .reports div p {
+    max-width: 30rem;
+    margin-top: 1.3rem;
+  }
+  .reports ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .reports li {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.2rem 1.5rem;
+    padding: 1rem 0;
+    border-top: 2px solid var(--ink);
+  }
+  .reports li a {
+    font-weight: 700;
+    line-height: 1.35;
   }
   .trust {
     padding: clamp(3rem, 7vw, 6.5rem) clamp(1.25rem, 5vw, 5rem);
@@ -207,7 +270,9 @@ function choosePhoto() {
     .actions .button {
       flex: 1 1 100%;
     }
-    .demo,
+    .own,
+    .reports,
+    .reports li,
     .columns {
       grid-template-columns: minmax(0, 1fr);
     }

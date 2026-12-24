@@ -62,6 +62,14 @@ export interface SafetyAlert {
   because: string;
 }
 
+export interface SafetyReport {
+  number: number | null;
+  title: string;
+  date: string;
+  url: string;
+  atc: string[];
+}
+
 export interface Opened {
   origin: 'PATIENT' | 'TRUSTED_ISSUER' | 'UNVERIFIED' | 'LINK';
   issuer: string | null;
@@ -76,8 +84,36 @@ export interface Opened {
   medicationKnowledge: Knowledge;
   conditionKnowledge: Knowledge;
   alerts: SafetyAlert[];
+  /** Reporte de ARCSA por identificador de medicina. */
+  reports: Record<string, SafetyReport>;
   skipped: number;
   fhir: string;
+}
+
+/** Ficha que una persona escribe en la página. */
+export interface Draft {
+  person: Person;
+  allergies: Allergy[];
+  medications: Medication[];
+  conditions: Condition[];
+  noKnownAllergies: boolean;
+  noMedications: boolean;
+  noConditions: boolean;
+}
+
+export interface Suggestion {
+  concept: Concept;
+  strengths: string[];
+}
+
+interface Source {
+  name: string;
+  url: string;
+}
+
+export interface InstalledCatalog {
+  medicines: { source: Source; readOn: string; count: number } | null;
+  reports: { source: Source; readOn: string; items: SafetyReport[] } | null;
 }
 
 export interface LinkInfo {
@@ -110,3 +146,12 @@ export const demoCard = (): Promise<string> => kotlin.demoCard(nowSeconds());
 
 /** Dibujo SVG de un código `shc:/`. */
 export const drawCard = (code: string): Drawing => JSON.parse(kotlin.drawCard(code));
+
+export const writeCard = (draft: Draft): Promise<string> => kotlin.writeCard(JSON.stringify(draft), nowSeconds());
+
+export const suggest = (kind: 'medicine' | 'allergen' | 'condition', query: string): Suggestion[] =>
+  JSON.parse(kotlin.suggest(kind, query));
+
+export const installCatalog = (text: string): InstalledCatalog => JSON.parse(kotlin.installCatalog(text));
+
+export const resetCatalog = (): void => kotlin.resetCatalog();

@@ -28,6 +28,7 @@ function offline(): Plugin {
 function serviceWorker(version: string, shell: string[]): string {
   return `const CACHE = 'chasqui-${version}';
 const SHELL = ${JSON.stringify(shell)};
+const LISTS = 'lista-oficial';
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -39,6 +40,14 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // La lista oficial cambia cada día: primero la red, y sin internet la última que llegó.
+  if (url.pathname.endsWith('/catalogos/v1.json')) {
+    event.respondWith(caches.open(LISTS).then((lists) => fetch(event.request).then((fresh) => {
+      if (fresh.ok) event.waitUntil(lists.put(event.request, fresh.clone()));
+      return fresh;
+    }).catch(() => lists.match(event.request).then((last) => last ?? Response.error()))));
+    return;
+  }
   event.respondWith(caches.match(event.request, { ignoreSearch: true, ignoreVary: true }).then((hit) => hit ?? fetch(event.request)));
 });
 `;

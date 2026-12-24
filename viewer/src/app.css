@@ -155,7 +155,7 @@ a {
   font-weight: 700;
 }
 
-.field input {
+.field :is(input, select) {
   width: 100%;
   min-height: 3.2rem;
   padding: 0.5rem 0.85rem;

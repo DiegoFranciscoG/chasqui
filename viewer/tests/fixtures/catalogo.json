@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "checkedOn": "2026-12-24",
+  "medicines": {
+    "source": {
+      "name": "Cuadro Nacional de Medicamentos Básicos, Décima Segunda Revisión",
+      "url": "https://www.conasa.gob.ec/wp-content/uploads/2026/09/Cuadro%20Nacional%20de%20Medicamentos%20FINAL%202026.pdf"
+    },
+    "readOn": "2026-12-24",
+    "items": [
+      { "atc": "A04AD12", "name": "Aprepitant", "strengths": ["80 mg", "125 mg"] },
+      { "atc": "A10BA02", "name": "Metformina", "strengths": ["500 mg", "850 mg"] },
+      { "atc": "C09CA01", "name": "Losartán", "strengths": ["100 mg", "50 mg"] }
+    ]
+  },
+  "safetyReports": {
+    "source": {
+      "name": "Reportes de seguridad de ARCSA",
+      "url": "https://www.controlsanitario.gob.ec/reportes-de-farmacovigilancia/"
+    },
+    "readOn": "2026-12-24",
+    "items": [
+      {
+        "number": 118,
+        "title": "Actualización de la información de seguridad de los medicamentos agonistas del receptor GLP-1",
+        "date": "2026-11-17",
+        "url": "https://www.controlsanitario.gob.ec/wp-content/uploads/downloads/2026/11/REPORTE-DE-SEGURIDAD-GLP1-17-11-2026.pdf",
+        "atc": ["A10BJ"]
+      },
+      {
+        "number": 102,
+        "title": "Metformina",
+        "date": "2025-07-02",
+        "url": "https://www.controlsanitario.gob.ec/wp-content/uploads/downloads/2025/07/REPORTE-DE-SEGURIDAD-No.-102-METFORMINA-02-07-2025.pdf",
+        "atc": ["A10BA02"]
+      },
+      {
+        "number": 99,
+        "title": "Medicamentos antagonistas del receptor de angiotensina II (ARA II)",
+        "date": "2025-03",
+        "url": "https://www.controlsanitario.gob.ec/wp-content/uploads/downloads/2025/03/REPORTE-DE-SEGURIDAD-No.-099-Medicamentos-antagonistas-del-receptor-de-angiotensina-II-ARA-II.pdf",
+        "atc": ["C09C", "C09D"]
+      }
+    ]
+  }
+}

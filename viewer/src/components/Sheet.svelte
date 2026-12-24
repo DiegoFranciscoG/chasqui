@@ -7,9 +7,10 @@ import Cord from './Cord.svelte';
 interface Props {
   opened: Opened;
   now: Date;
+  closeLabel?: string;
   onClose: () => void;
 }
-let { opened, now, onClose }: Props = $props();
+let { opened, now, closeLabel = 'Cerrar la ficha', onClose }: Props = $props();
 let copied = $state(false);
 let person = $derived(opened.person);
 let source = $derived(trust(opened, now));
@@ -40,7 +41,7 @@ function save() {
       </p>
     </div>
     <div class="actions no-print">
-      <button class="button primary" onclick={onClose}>Cerrar la ficha</button>
+      <button class="button primary" onclick={onClose}>{closeLabel}</button>
       <button class="button" onclick={copy}>{copied ? 'Copiado' : 'Copiar en texto'}</button>
       <button class="button" onclick={() => window.print()}>Imprimir</button>
       <button class="button" onclick={save}>Guardar FHIR</button>

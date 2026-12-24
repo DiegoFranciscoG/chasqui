@@ -1,9 +1,15 @@
 <script lang="ts">
+import type { Snippet } from 'svelte';
 import type { Section } from '../lib/format';
 import { cord } from '../lib/wool';
 
 /** Una parte de la ficha: su cuerda de lana y un nudo por cada dato. Sin datos, la cuerda cuelga lisa. */
-let { section }: { section: Section } = $props();
+interface Props {
+  section: Section;
+  onRemove?: (id: string) => void;
+  children?: Snippet;
+}
+let { section, onRemove, children }: Props = $props();
 let wool = $derived(cord(section.id));
 </script>
 
@@ -22,12 +28,19 @@ let wool = $derived(cord(section.id));
           <h3>{line.title}</h3>
           {#if line.detail}<p class={{ strong: line.strong }}>{line.detail}</p>{/if}
           {#if line.code}<p class="code">{line.code}</p>{/if}
+          {#if line.report}
+            <p class="report">{line.report.text}. <a href={line.report.url} rel="external">Leer el reporte</a></p>
+          {/if}
+          {#if onRemove}
+            <button type="button" onclick={() => onRemove(line.id)}>Quitar<span class="visually-hidden"> {line.title}</span></button>
+          {/if}
         </li>
       {/each}
     </ul>
   {:else}
     <p class="empty">{section.empty}</p>
   {/if}
+  {@render children?.()}
 </section>
 
 <style>
@@ -116,6 +129,23 @@ let wool = $derived(cord(section.id));
   }
   .code {
     font-size: 0.88rem;
+  }
+  .report {
+    margin-top: 0.35rem;
+    color: var(--allergies);
+    font-size: 0.98rem;
+  }
+  li button {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
   }
   .empty {
     min-height: calc(6 * var(--u));

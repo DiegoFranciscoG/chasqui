@@ -2,23 +2,29 @@
 import { onMount } from 'svelte';
 import Landing from './components/Landing.svelte';
 import LinkForm from './components/LinkForm.svelte';
+import Maker from './components/Maker.svelte';
 import Scanner from './components/Scanner.svelte';
 import Sheet from './components/Sheet.svelte';
-import { describeLink, type LinkInfo, type Opened, openCard } from './lib/core';
+import { loadCatalog } from './lib/catalog';
+import { describeLink, type InstalledCatalog, type LinkInfo, type Opened, openCard, type Suggestion } from './lib/core';
+import { emptyDraft } from './lib/draft';
 import { findLink, LinkError, openLink } from './lib/link';
 import { readQr } from './lib/scan';
 
 type View =
   | { name: 'landing' }
   | { name: 'scanning' }
+  | { name: 'maker'; first: Suggestion | null }
   | { name: 'link'; text: string; info: LinkInfo }
-  | { name: 'sheet'; opened: Opened; now: Date };
+  | { name: 'sheet'; opened: Opened; now: Date; own?: boolean };
 
 const IDLE_MINUTES = 10;
 
 let view = $state<View>({ name: 'landing' });
 let failure = $state<string | null>(null);
 let busy = $state(false);
+let catalog = $state<InstalledCatalog | null>(null);
+let draft = $state(emptyDraft());
 
 function show(next: View) {
   failure = null;
@@ -26,7 +32,13 @@ function show(next: View) {
   window.scrollTo(0, 0);
 }
 
-const home = () => show({ name: 'landing' });
+/** Vuelve a la portada y olvida lo que alguien haya escrito. */
+function home() {
+  draft = emptyDraft();
+  show({ name: 'landing' });
+}
+
+const write = (first: Suggestion | null) => show({ name: 'maker', first });
 
 function fail(message: string) {
   if (view.name === 'scanning') view = { name: 'landing' };
@@ -71,7 +83,12 @@ const openShared = (recipient: string, passcode: string) =>
     }
   });
 
+/** Muestra la ficha recién escrita como la verá el médico, sin perder el borrador. */
+const preview = (code: string) =>
+  attempt(async () => show({ name: 'sheet', opened: await openCard(code), now: new Date(), own: true }));
+
 onMount(() => {
+  void loadCatalog().then((loaded) => (catalog = loaded));
   const fromAddress = findLink(decodeURIComponent(location.hash));
   if (fromAddress) {
     // El enlace lleva la clave: se quita de la barra y del historial en cuanto se lee.
@@ -80,9 +97,9 @@ onMount(() => {
   }
 });
 
-// En un equipo compartido, la ficha no queda abierta si el médico se va.
+// En un equipo compartido, la ficha no queda abierta si quien la abrió se va.
 $effect(() => {
-  if (view.name !== 'sheet') return;
+  if (view.name !== 'sheet' && view.name !== 'maker') return;
   let timer = setTimeout(home, IDLE_MINUTES * 60_000);
   const restart = () => {
     clearTimeout(timer);
@@ -98,7 +115,7 @@ $effect(() => {
 </script>
 
 {#if view.name !== 'sheet'}
-  <header class={{ 'on-yellow': view.name === 'landing' }}>
+  <header class={{ 'on-yellow': view.name === 'landing' || view.name === 'maker', over: view.name === 'landing' }}>
     <strong>chasqui</strong>
     <nav aria-label="Proyecto">
       <a href="./fhir/">Guía FHIR</a>
@@ -111,12 +128,16 @@ $effect(() => {
   <Landing
     {failure}
     {busy}
+    {catalog}
+    onWrite={write}
     onScan={() => show({ name: 'scanning' })}
     onPhoto={openPhoto}
     onText={openText}
   />
 {:else if view.name === 'scanning'}
   <Scanner onCode={openText} onClose={home} onFailure={fail} />
+{:else if view.name === 'maker'}
+  <Maker bind:draft first={view.first} onRead={preview} onClose={home} />
 {:else if view.name === 'link'}
   <LinkForm
     link={view.info}
@@ -126,7 +147,12 @@ $effect(() => {
     onClose={home}
   />
 {:else}
-  <Sheet opened={view.opened} now={view.now} onClose={home} />
+  <Sheet
+    opened={view.opened}
+    now={view.now}
+    closeLabel={view.own ? 'Volver a mi ficha' : 'Cerrar la ficha'}
+    onClose={view.own ? () => write(null) : home}
+  />
 {/if}
 
 <style>
@@ -144,7 +170,7 @@ $effect(() => {
     letter-spacing: -0.02em;
   }
   /* En la portada va encima de la imagen. */
-  header.on-yellow {
+  header.over {
     position: absolute;
     z-index: 1;
     width: 100%;
