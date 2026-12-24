@@ -1,7 +1,9 @@
 name: Publicar página y guía
 
-# Publica en GitHub Pages solo después de un CI en verde.
+# Publica en GitHub Pages después de un CI en verde. Además, cada madrugada vuelve a leer las listas oficiales.
 on:
+  schedule:
+    - cron: "23 10 * * *" # 05:23 en Ecuador
   workflow_run:
     workflows: [CI]
     types: [completed]
@@ -17,7 +19,7 @@ concurrency:
 
 jobs:
   construir:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7.0.1
@@ -43,6 +45,18 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm run build
           cp -r sitio ../viewer/dist/fhir
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: sources/pyproject.toml
+      # Si una página oficial no responde se conserva la última lista publicada, con su fecha.
+      - name: Leer el cuadro nacional de medicamentos y los reportes de ARCSA
+        continue-on-error: true
+        run: |
+          pip install ./sources
+          python -m sources --out viewer/dist/catalogos/v1.json \
+            --previous https://diegofranciscog.github.io/chasqui/catalogos/v1.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -1,0 +1,43 @@
+name: Fuentes oficiales
+
+# Lee las páginas reales cuando cambia el lector. Va aparte del CI: una página del Estado caída no debe frenar un cambio.
+on:
+  push:
+    paths: ["sources/**", ".github/workflows/fuentes.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  leer:
+    name: Leer CONASA y ARCSA
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: sources/pyproject.toml
+      - name: Leer las dos fuentes, sin respaldo
+        run: |
+          pip install ./sources
+          python -m sources --out catalogos/v1.json --update-catalog
+          git diff --stat -- catalogs
+      - name: Las dos listas llegaron completas
+        run: |
+          python - <<'FIN'
+          import json
+          lists = json.load(open("catalogos/v1.json", encoding="utf-8"))
+          missing = {"medicines", "safetyReports"} - set(lists)
+          assert not missing, f"faltan {missing}"
+          FIN
+      - uses: actions/upload-artifact@v7
+        with:
+          name: listas-oficiales
+          path: |
+            catalogos/v1.json
+            catalogs/medicines.csv

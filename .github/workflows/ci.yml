@@ -129,6 +129,27 @@ jobs:
           ruff format --check . ../art --config pyproject.toml
           pytest -q
 
+  fuentes:
+    name: Lector de fuentes oficiales
+    runs-on: ubuntu-24.04
+    needs: secretos
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: sources/pyproject.toml
+      - name: Lint y pruebas
+        working-directory: sources
+        run: |
+          pip install -e ".[dev]"
+          ruff check .
+          ruff format --check .
+          pytest -q
+
   sistema:
     name: Docker de punta a punta y Trivy
     runs-on: ubuntu-24.04

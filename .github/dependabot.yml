@@ -13,7 +13,7 @@ updates:
     schedule: { interval: monthly }
     groups: { web: { patterns: ["*"] } }
   - package-ecosystem: pip
-    directory: /rxmodel
+    directories: [/rxmodel, /sources]
     schedule: { interval: monthly }
     groups: { modelo: { patterns: ["*"] } }
   - package-ecosystem: docker
