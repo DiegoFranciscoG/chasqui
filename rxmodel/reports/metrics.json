@@ -1,0 +1,63 @@
+{
+  "nombres_conocidos_sin_ruido": {
+    "recetas": 800,
+    "f1": 1.0,
+    "recetas_perfectas": 1.0,
+    "por_dato": {
+      "DRUG": 1.0,
+      "STRENGTH": 1.0,
+      "FORM": 1.0,
+      "QUANTITY": 1.0,
+      "TAKE": 1.0,
+      "FREQUENCY": 1.0,
+      "DURATION": 1.0,
+      "ROUTE": 1.0
+    }
+  },
+  "nombres_nunca_vistos_sin_ruido": {
+    "recetas": 800,
+    "f1": 0.9906,
+    "recetas_perfectas": 0.9137,
+    "por_dato": {
+      "DRUG": 0.9686,
+      "STRENGTH": 0.9787,
+      "FORM": 0.9936,
+      "QUANTITY": 1.0,
+      "TAKE": 0.9998,
+      "FREQUENCY": 1.0,
+      "DURATION": 1.0,
+      "ROUTE": 0.9978
+    }
+  },
+  "nombres_nunca_vistos_con_ruido": {
+    "recetas": 800,
+    "f1": 0.9871,
+    "recetas_perfectas": 0.8725,
+    "por_dato": {
+      "DRUG": 0.9682,
+      "STRENGTH": 0.9748,
+      "FORM": 0.9893,
+      "QUANTITY": 0.9982,
+      "TAKE": 0.994,
+      "FREQUENCY": 0.996,
+      "DURATION": 0.9946,
+      "ROUTE": 0.9945
+    }
+  },
+  "formato_nunca_visto": {
+    "recetas": 400,
+    "f1": 0.9576,
+    "recetas_perfectas": 0.4725,
+    "por_dato": {
+      "DRUG": 0.8636,
+      "STRENGTH": 0.9958,
+      "FORM": 0.9354,
+      "QUANTITY": 1.0,
+      "TAKE": 0.996,
+      "FREQUENCY": 1.0,
+      "DURATION": 1.0,
+      "ROUTE": 0.9766
+    }
+  },
+  "tamaño_bytes": 238025
+}
