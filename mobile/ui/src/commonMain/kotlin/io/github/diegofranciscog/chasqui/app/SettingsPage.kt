@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import io.github.diegofranciscog.chasqui.data.LinkClient
 import io.github.diegofranciscog.chasqui.data.Settings
 import io.github.diegofranciscog.chasqui.fhir.SummaryBundle
+import io.github.diegofranciscog.chasqui.model.PartialDate
 import kotlinx.coroutines.launch
 
 @Composable
@@ -30,6 +31,8 @@ fun SettingsPage(services: Services, onBack: () -> Unit, onErased: () -> Unit) {
     var server by remember { mutableStateOf(settings.linkServer.orEmpty()) }
     var serverNote by remember { mutableStateOf<String?>(null) }
     var serverError by remember { mutableStateOf<String?>(null) }
+    val official by services.catalogs.official.collectAsState()
+    var updateNote by remember { mutableStateOf<String?>(null) }
     var exported by remember { mutableStateOf(false) }
     var erasing by remember { mutableStateOf(false) }
 
@@ -47,6 +50,22 @@ fun SettingsPage(services: Services, onBack: () -> Unit, onErased: () -> Unit) {
             }
         })
         if (exported) Notice("Archivo guardado.", Modifier.padding(top = 10.dp))
+
+        Heading("Lista de medicinas")
+        val lists = listOfNotNull(
+            official?.medicines?.let { "${it.source.name}, leído ${PartialDate(it.readOn).spokenWhen()}." },
+            official?.safetyReports?.let { "${it.source.name}, leídos ${PartialDate(it.readOn).spokenWhen()}." },
+        )
+        if (lists.isEmpty()) {
+            Paragraph("Todavía usas la lista que vino con la app. Cuando haya internet se descarga la oficial.")
+        } else {
+            lists.forEach { Text(it, Modifier.padding(bottom = 6.dp), style = MaterialTheme.typography.bodyLarge) }
+        }
+        Paragraph("Se descarga sola una vez al día. Baja completa, así que nadie puede saber cuáles tomas.")
+        SecondaryButton("Buscar cambios", {
+            scope.launch { updateNote = if (services.catalogs.refresh()) "Lista al día" else "No se pudo descargar. Se queda la que tienes." }
+        })
+        updateNote?.let { Notice(it, Modifier.padding(top = 10.dp)) }
 
         Heading("Servidor de enlaces")
         Paragraph("Solo hace falta para compartir con un enlace que vence. El código QR funciona sin esto.")

@@ -74,6 +74,35 @@ class AppFlowTest {
     }
 
     @Test
+    fun theFirstScreenOnlyOffersToWriteYourOwnSheet() {
+        start(services())
+        rule.onNodeWithText("Empezar mi ficha").assertIsDisplayed()
+        rule.onNode(hasText("Rosa Elena", substring = true)).assertDoesNotExist()
+    }
+
+    @Test
+    fun aSafetyReportAppearsUnderTheMedicineItIsAbout() {
+        val services = services(filled(), http = officialList())
+        start(services)
+        val list = rule.onNode(androidx.compose.ui.test.hasScrollToIndexAction())
+        rule.waitUntil(10_000) { services.catalogs.official.value != null }
+        list.performScrollToNode(hasText("ARCSA publicó en noviembre de 2026", substring = true))
+        rule.onNode(hasText("No la dejes por tu cuenta", substring = true)).assertIsDisplayed()
+        rule.onNodeWithText("Leer el reporte").assertIsDisplayed()
+        rule.onNode(hasText("reporte viejo", substring = true)).assertDoesNotExist()
+    }
+
+    @Test
+    fun settingsSayWhereTheMedicineListComesFromAndWhenItWasRead() {
+        val services = services(filled(), http = officialList())
+        start(services, Navigator().apply { open(Screen.Settings) })
+        waitFor("Cuadro Nacional de Medicamentos Básicos, leído el 24 de diciembre de 2026.")
+        rule.onNodeWithText("Reportes de seguridad de ARCSA, leídos el 23 de diciembre de 2026.").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Buscar cambios").performScrollTo().performClick()
+        waitFor("Lista al día")
+    }
+
+    @Test
     fun aSuggestionSavesTheCodeAndTheSheetWarnsAboutTheAllergy() {
         val services = services(filled())
         start(services, Navigator().apply { open(Screen.ItemForm(Category.MEDICATIONS)) })
@@ -193,6 +222,24 @@ class AppFlowTest {
         waitFor("Empezar mi ficha")
         assertNull(services.store.summary.value)
     }
+
+    /** Lo que publica la corrida programada, recortado. Losartán está en la ficha de prueba. */
+    private fun officialList() = HttpClient(
+        MockEngine {
+            respond(
+                """{"version":1,"checkedOn":"2026-12-24",
+                "medicines":{"source":{"name":"Cuadro Nacional de Medicamentos Básicos","url":"https://www.conasa.gob.ec/c.pdf"},
+                "readOn":"2026-12-24","items":[{"atc":"C09CA01","name":"Losartán","strengths":["50 mg"]}]},
+                "safetyReports":{"source":{"name":"Reportes de seguridad de ARCSA","url":"https://www.controlsanitario.gob.ec/r/"},
+                "readOn":"2026-12-23","items":[
+                {"number":1,"title":"Losartán, reporte viejo","date":"2016-08","url":"https://www.controlsanitario.gob.ec/1.pdf","atc":["C09CA01"]},
+                {"number":120,"title":"Angioedema intestinal","date":"2026-11","url":"https://www.controlsanitario.gob.ec/120.pdf","atc":["C09C"]}]}}""",
+            )
+        },
+    )
+
+    @org.junit.After
+    fun backToTheListInsideTheApp() = io.github.diegofranciscog.chasqui.catalog.Catalog.reset()
 
     private fun filled(empty: Boolean = false) = openStore().also { store ->
         runBlocking {

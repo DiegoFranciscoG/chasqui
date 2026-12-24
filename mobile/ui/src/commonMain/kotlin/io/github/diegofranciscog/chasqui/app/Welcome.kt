@@ -2,7 +2,6 @@ package io.github.diegofranciscog.chasqui.app
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -25,15 +23,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import io.github.diegofranciscog.chasqui.data.Answers
-import io.github.diegofranciscog.chasqui.data.SummaryStore
-import io.github.diegofranciscog.chasqui.demo.DemoPatient
-import io.github.diegofranciscog.chasqui.model.PatientSummary
-import kotlinx.coroutines.launch
 
 @Composable
-fun Welcome(services: Services, navigator: Navigator) {
-    val scope = rememberCoroutineScope()
+fun Welcome(navigator: Navigator) {
     Column(Modifier.fillMaxSize().background(Yellow)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             Image(
@@ -70,24 +62,8 @@ fun Welcome(services: Services, navigator: Navigator) {
                 Spacer(Modifier.height(20.dp))
             }
         }
-        Column(
-            Modifier.navigationBarsPadding().padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
+        Column(Modifier.navigationBarsPadding().padding(horizontal = 20.dp, vertical = 16.dp)) {
             PrimaryButton("Empezar mi ficha", { navigator.open(Screen.PersonForm) }, onYellow = true)
-            SecondaryButton("Ver la ficha de Rosa Elena, inventada", { scope.launch { services.store.fill(DemoPatient) } }, onYellow = true)
         }
     }
-}
-
-/** Copia una ficha completa al teléfono. */
-suspend fun SummaryStore.fill(summary: PatientSummary) {
-    save(Answers(summary.noKnownAllergies, summary.noMedications, summary.noConditions))
-    summary.allergies.forEach { save(it) }
-    summary.medications.forEach { save(it) }
-    summary.conditions.forEach { save(it) }
-    summary.results.forEach { save(it) }
-    summary.immunizations.forEach { save(it) }
-    // La persona va al final: la ficha aparece completa y no dato por dato.
-    save(summary.person)
 }

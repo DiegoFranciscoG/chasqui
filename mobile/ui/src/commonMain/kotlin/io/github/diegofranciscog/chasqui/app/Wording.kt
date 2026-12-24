@@ -31,6 +31,9 @@ fun PartialDate.spoken(): String {
     }
 }
 
+/** `en 2014`, `en mayo de 2014` o `el 14 de mayo de 2014`. */
+fun PartialDate.spokenWhen(): String = (if (iso.count { it == '-' } == 2) "el " else "en ") + spoken()
+
 fun localDate(epochSeconds: Long, zone: TimeZone = TimeZoneContext.System.currentTimeZone()): LocalDate =
     Instant.fromEpochSeconds(epochSeconds).toLocalDateTime(zone).date
 

@@ -19,16 +19,20 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.github.diegofranciscog.chasqui.catalog.Catalog
+import io.github.diegofranciscog.chasqui.catalog.SafetyReport
 import io.github.diegofranciscog.chasqui.data.Answers
 import io.github.diegofranciscog.chasqui.data.SummaryStore
-import io.github.diegofranciscog.chasqui.demo.DemoPatient
 import io.github.diegofranciscog.chasqui.model.Knowledge
 import io.github.diegofranciscog.chasqui.model.PatientSummary
 import io.github.diegofranciscog.chasqui.model.Severity
@@ -45,6 +49,8 @@ fun Sheet(summary: PatientSummary, services: Services, navigator: Navigator) {
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val alerts = remember(summary) { MedicationSafety.check(summary) }
+    val official by services.catalogs.official.collectAsState()
+    val reports = remember(summary, official) { recentReports(summary, localDate(services.now()).year) }
     Column(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.weight(1f), list) {
             item(key = "person") {
@@ -62,7 +68,7 @@ fun Sheet(summary: PatientSummary, services: Services, navigator: Navigator) {
                 }
             }
             for (category in Category.entries) {
-                section(category, summary, navigator) { scope.launch { services.store.sayNone(summary, category) } }
+                section(category, summary, reports, navigator) { scope.launch { services.store.sayNone(summary, category) } }
             }
             item(key = "end") { Spacer(Modifier.height(28.dp)) }
         }
@@ -95,20 +101,24 @@ private fun Header(summary: PatientSummary, services: Services, navigator: Navig
             person.emergencyContact?.let {
                 Text("En emergencia, llamar a ${it.name}: ${it.phone}", style = MaterialTheme.typography.bodyMedium, color = Black)
             }
-            if (person == DemoPatient.person) {
-                Text(
-                    "Es una ficha de ejemplo. Para hacer la tuya, borra esta en Ajustes.",
-                    Modifier.padding(top = 6.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Black,
-                )
-            }
         }
         Quipu(summary, onOpen, Modifier.padding(top = 16.dp, bottom = 10.dp))
     }
 }
 
-private fun LazyListScope.section(category: Category, summary: PatientSummary, navigator: Navigator, onNone: () -> Unit) {
+/** Reporte de ARCSA para cada medicina que la persona toma ahora. */
+private fun recentReports(summary: PatientSummary, year: Int): Map<String, SafetyReport> =
+    summary.medications.filter { it.active }.mapNotNull { medication ->
+        Catalog.recentReport(medication.medicine, year)?.let { medication.id to it }
+    }.toMap()
+
+private fun LazyListScope.section(
+    category: Category,
+    summary: PatientSummary,
+    reports: Map<String, SafetyReport>,
+    navigator: Navigator,
+    onNone: () -> Unit,
+) {
     val lines = category.lines(summary)
     val knowledge = category.knowledge(summary)
     item(key = category.name) { SectionTitle(category) { navigator.open(Screen.ItemForm(category)) } }
@@ -116,7 +126,12 @@ private fun LazyListScope.section(category: Category, summary: PatientSummary, n
         item(key = "${category.name}-empty") { EmptySection(category, knowledge, onNone) }
     }
     lines.forEach { line ->
-        item(key = line.id) { EntryRow(category, line) { navigator.open(Screen.ItemForm(category, line.id)) } }
+        item(key = line.id) {
+            Column {
+                EntryRow(category, line) { navigator.open(Screen.ItemForm(category, line.id)) }
+                reports[line.id]?.let { ReportNote(category, it) }
+            }
+        }
     }
 }
 
@@ -153,6 +168,25 @@ private fun EntryRow(category: Category, line: Line, onOpen: () -> Unit) {
     ) {
         Text(line.title, style = MaterialTheme.typography.titleMedium, color = if (line.past) palette.soft else palette.ink)
         if (line.detail != null) Text(line.detail, style = MaterialTheme.typography.bodyMedium, color = palette.soft)
+    }
+}
+
+@Composable
+private fun ReportNote(category: Category, report: SafetyReport) {
+    val palette = LocalPalette.current
+    val browser = LocalUriHandler.current
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = Gutter)
+            .cord(LocalLook.current.wool.getValue(category), Tie.NONE)
+            .padding(start = CordSpace),
+    ) {
+        Text(
+            "ARCSA publicó ${report.date.spokenWhen()} un reporte de seguridad: ${report.title}. " +
+                "No la dejes por tu cuenta, pregúntale a tu médico.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = palette.alert,
+        )
+        TextAction("Leer el reporte", { browser.openUri(report.url) })
     }
 }
 

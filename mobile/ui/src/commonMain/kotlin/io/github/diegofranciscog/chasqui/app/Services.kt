@@ -1,6 +1,7 @@
 package io.github.diegofranciscog.chasqui.app
 
 import androidx.compose.ui.graphics.ImageBitmap
+import io.github.diegofranciscog.chasqui.data.CatalogUpdater
 import io.github.diegofranciscog.chasqui.data.SummaryStore
 import io.github.diegofranciscog.chasqui.data.TextReader
 import io.github.diegofranciscog.chasqui.rx.PrescriptionReader
@@ -32,4 +33,7 @@ class Services(
     val http: HttpClient,
     val prescriptionReader: suspend () -> PrescriptionReader,
     val now: () -> Long,
-)
+) {
+    /** Lista oficial de medicinas y reportes de ARCSA. */
+    val catalogs = CatalogUpdater(store, http, now)
+}

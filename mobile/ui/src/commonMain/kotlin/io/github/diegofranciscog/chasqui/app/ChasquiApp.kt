@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -19,6 +20,7 @@ fun ChasquiApp(
     navigator: Navigator = remember { Navigator() },
     dark: Boolean = isSystemInDarkTheme(),
 ) {
+    LaunchedEffect(services) { services.catalogs.start() }
     ChasquiTheme(look, dark) {
         Surface(Modifier.fillMaxSize(), color = LocalPalette.current.paper) {
             val summary by services.store.summary.collectAsState()
@@ -28,7 +30,7 @@ fun ChasquiApp(
             val fullBleed = navigator.current == Screen.Sheet
             Box(if (fullBleed) Modifier.fillMaxSize() else Modifier.fillMaxSize().safeDrawingPadding()) {
                 when (val screen = navigator.current) {
-                    Screen.Sheet -> if (known == null) Welcome(services, navigator) else Sheet(known, services, navigator)
+                    Screen.Sheet -> if (known == null) Welcome(navigator) else Sheet(known, services, navigator)
                     Screen.PersonForm -> PersonForm(known?.person, services, back)
                     Screen.Settings -> SettingsPage(services, back, navigator::home)
                     Screen.Shares -> SharesPage(services, back)

@@ -6,10 +6,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.platform.Font
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
+import io.github.diegofranciscog.chasqui.data.Answers
 import io.github.diegofranciscog.chasqui.data.KeyVault
 import io.github.diegofranciscog.chasqui.data.SummaryStore
 import io.github.diegofranciscog.chasqui.data.TextReader
 import io.github.diegofranciscog.chasqui.data.db.ChasquiDatabase
+import io.github.diegofranciscog.chasqui.model.PatientSummary
 import io.github.diegofranciscog.chasqui.rx.PrescriptionReader
 import io.github.diegofranciscog.chasqui.rx.RxModel
 import io.ktor.client.HttpClient
@@ -57,6 +59,18 @@ fun openStore(): SummaryStore = runBlocking {
     val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
     ChasquiDatabase.Schema.create(driver)
     SummaryStore.open(driver, MemoryVault()) { NOW }
+}
+
+/** Copia una ficha completa al teléfono. */
+suspend fun SummaryStore.fill(summary: PatientSummary) {
+    save(Answers(summary.noKnownAllergies, summary.noMedications, summary.noConditions))
+    summary.allergies.forEach { save(it) }
+    summary.medications.forEach { save(it) }
+    summary.conditions.forEach { save(it) }
+    summary.results.forEach { save(it) }
+    summary.immunizations.forEach { save(it) }
+    // La persona va al final: la ficha aparece completa y no dato por dato.
+    save(summary.person)
 }
 
 fun services(
