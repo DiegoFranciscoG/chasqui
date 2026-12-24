@@ -25,7 +25,7 @@ jobs:
       - name: Leer las dos fuentes, sin respaldo
         run: |
           pip install ./sources
-          python -m sources --out catalogos/v1.json --update-catalog
+          python -m sources --out catalogos/v1.json --update-catalog --review
           git diff --stat -- catalogs
       - name: Las dos listas llegaron completas
         run: |

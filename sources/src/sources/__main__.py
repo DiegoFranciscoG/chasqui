@@ -1,6 +1,6 @@
 """Lee las dos fuentes oficiales y escribe el archivo que descargan la app y la web.
 
-python -m sources --out catalogos/v1.json [--previous https://…/v1.json] [--update-catalog]
+python -m sources --out catalogos/v1.json [--previous https://…/v1.json] [--update-catalog] [--review]
 """
 
 import argparse
@@ -19,6 +19,7 @@ from pathlib import Path
 from .medicines import Medicine, find_document, read_medicines
 from .publish import Reading, compose, merge_baseline
 from .reports import read_reports
+from .review import review
 
 MEDICINES_PAGE = "https://cnmb.gob.ec/es"
 REPORTS_PAGE = "https://www.controlsanitario.gob.ec/reportes-de-farmacovigilancia/"
@@ -87,6 +88,7 @@ def main() -> int:
     parser.add_argument("--previous", help="dirección de la versión publicada, por si una fuente no responde")
     parser.add_argument("--catalog", type=Path, default=Path("catalogs/medicines.csv"))
     parser.add_argument("--update-catalog", action="store_true", help="actualiza también la lista que viaja en la app")
+    parser.add_argument("--review", action="store_true", help="escribe todo lo leído, para compararlo con el original")
     options = parser.parse_args()
 
     previous = previous_version(options.previous)
@@ -104,6 +106,8 @@ def main() -> int:
     for key in ("medicines", "safetyReports"):
         if key in published:
             print(f"{key}: {len(published[key]['items'])}, leídos el {published[key]['readOn']}")
+    if options.review:
+        print("\n".join(review(published)))
     for problem in problems:
         print(f"::warning::{problem}")
     # Solo es un error quedarse sin ninguna lista: con una vieja la app sigue funcionando.
