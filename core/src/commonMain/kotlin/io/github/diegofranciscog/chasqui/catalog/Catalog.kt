@@ -98,6 +98,19 @@ object Catalog {
         return if (repeated) entry.strengths.take(SHOWN_STRENGTHS).joinToString(", ").ifEmpty { null } else null
     }
 
+    /**
+     * Elige entre medicinas que se llaman igual: la que viene en esa presentación y, si ninguna la trae,
+     * la que no es crema ni gotas, que son las que llevan su uso entre paréntesis.
+     */
+    fun sameNamed(candidates: List<MedicineEntry>, strength: String?): MedicineEntry? =
+        candidates.minWithOrNull(compareBy({ strength !in it.strengths }, { it.name.length }))
+
+    /** La medicina que se llama exactamente así, sin importar tildes ni mayúsculas. */
+    fun medicineNamed(name: String, strength: String? = null): MedicineEntry? {
+        val wanted = name.trim().foldAccents()
+        return sameNamed(medicines.filter { it.name.foldAccents() == wanted }, strength)
+    }
+
     fun searchAllergens(query: String, limit: Int = 8): List<AllergenEntry> =
         search(allergens, query, limit) { it.concept.text }
 

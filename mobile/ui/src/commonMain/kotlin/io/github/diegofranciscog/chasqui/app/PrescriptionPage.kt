@@ -43,8 +43,7 @@ private class Draft(read: PrescribedMedicine) {
     var dosage by mutableStateOf(read.dosage.orEmpty())
     var reviewed by mutableStateOf(false)
 
-    fun concept(): Concept = Catalog.searchMedicines(name).firstOrNull { it.name.equals(name.trim(), ignoreCase = true) }?.toConcept()
-        ?: Concept(name.trim())
+    fun concept(): Concept = Catalog.medicineNamed(name, strength.trim())?.toConcept() ?: Concept(name.trim())
 }
 
 @Composable
@@ -143,7 +142,7 @@ private fun Review(done: Reading.Done, services: Services, onAgain: () -> Unit, 
 private fun DraftFields(draft: Draft) {
     Column(Modifier.fillMaxWidth().padding(bottom = 22.dp)) {
         Rule(Modifier.padding(bottom = 16.dp))
-        val known = remember(draft.name) { draft.concept().isCoded }
+        val known = remember(draft.name, draft.strength) { draft.concept().isCoded }
         Field(
             "Medicina", draft.name, { draft.name = it; draft.reviewed = false },
             help = if (known) "En la receta dice: ${draft.written}" else "No está en el catálogo. Se guarda como la escribas; en la receta dice: ${draft.written}",

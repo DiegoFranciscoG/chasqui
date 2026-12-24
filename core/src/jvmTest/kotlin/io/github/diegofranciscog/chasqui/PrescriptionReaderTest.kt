@@ -76,6 +76,15 @@ class PrescriptionReaderTest {
     }
 
     @Test
+    fun amongMedicinesWithTheSameNameTheStrengthDecides() {
+        fun code(line: String) = reader.read("Rp.\n$line").first().match?.atc
+        assertEquals("J01FF01", code("Clindamicina 300 mg cápsulas # 21\nTomar 1 cápsula cada 8 horas por 7 días"))
+        assertEquals("N02BA01", code("Ácido acetilsalicílico 500 mg tabletas # 10\nTomar 1 tableta cada 8 horas por 3 días"))
+        assertEquals("B01AC06", code("Ácido acetilsalicílico 100 mg tabletas # 30\nTomar 1 tableta cada día por 30 días"))
+        assertEquals("J01MA02", code("Ciprofloxacina 750 mg tabletas # 10\nTomar 1 tableta cada 12 horas"), "sin esa presentación, no son gotas")
+    }
+
+    @Test
     fun joinsAPrescriptionSplitInTwoParts() {
         val text = """
             Rp:

@@ -38,20 +38,23 @@ class PrescriptionReader(private val model: RxModel) {
         val take = draft.fields[RxEntity.TAKE]?.let { RxText.take(it, form) }
         val frequency = draft.fields[RxEntity.FREQUENCY]?.let(RxText::frequency)
         val duration = draft.fields[RxEntity.DURATION]?.let(RxText::duration)
+        val strength = draft.fields[RxEntity.STRENGTH]?.let(RxText::strength)
         return PrescribedMedicine(
             written = draft.name,
-            match = match(draft.name),
-            strength = draft.fields[RxEntity.STRENGTH]?.let(RxText::strength),
+            match = match(draft.name, strength),
+            strength = strength,
             dosage = listOfNotNull(take, frequency, duration).joinToString(" ").ifEmpty { null },
         )
     }
 
     /** Busca el nombre más parecido del catálogo. Si ninguno se parece lo suficiente no propone nada. */
-    private fun match(name: String): MedicineEntry? =
+    private fun match(name: String, strength: String?): MedicineEntry? {
         // El cuadro nacional pone sinónimos entre paréntesis, y en una receta casi nunca vienen.
-        Catalog.medicines.map { it to similarity(it.name.substringBefore(" ("), name) }
-            .filter { (_, score) -> score >= CATALOG_MATCH }
-            .maxByOrNull { (_, score) -> score }?.first
+        val scored = Catalog.medicines.map { it to similarity(it.name.substringBefore(" ("), name) }
+        val best = scored.maxOf { (_, score) -> score }
+        if (best < CATALOG_MATCH) return null
+        return Catalog.sameNamed(scored.filter { (_, score) -> score == best }.map { (medicine, _) -> medicine }, strength)
+    }
 
     private class Draft(val name: String) {
         val fields = mutableMapOf<RxEntity, String>()
