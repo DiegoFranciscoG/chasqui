@@ -7,10 +7,11 @@ import Cord from './Cord.svelte';
 interface Props {
   opened: Opened;
   now: Date;
-  closeLabel?: string;
+  /** La persona revisa la ficha que acaba de escribir. */
+  own?: boolean;
   onClose: () => void;
 }
-let { opened, now, closeLabel = 'Cerrar la ficha', onClose }: Props = $props();
+let { opened, now, own = false, onClose }: Props = $props();
 let copied = $state(false);
 let person = $derived(opened.person);
 let source = $derived(trust(opened, now));
@@ -41,7 +42,7 @@ function save() {
       </p>
     </div>
     <div class="actions no-print">
-      <button class="button primary" onclick={onClose}>{closeLabel}</button>
+      <button class="button primary" onclick={onClose}>{own ? 'Volver a mi ficha' : 'Cerrar la ficha'}</button>
       <button class="button" onclick={copy}>{copied ? 'Copiado' : 'Copiar en texto'}</button>
       <button class="button" onclick={() => window.print()}>Imprimir</button>
       <button class="button" onclick={save}>Guardar FHIR</button>
@@ -57,7 +58,7 @@ function save() {
 
   <div class="main-cord" style:background-image="url({mainCord})"></div>
   <div class="quipu">
-    {#each sections(opened) as section (section.id)}<Cord {section} />{/each}
+    {#each sections(opened) as section (section.id)}<Cord {section} {own} />{/each}
   </div>
 
   <footer>

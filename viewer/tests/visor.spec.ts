@@ -117,6 +117,7 @@ test('una persona escribe su ficha y ve lo que leerá el médico, con el aviso d
   const medicines = page.getByRole('region', { name: 'Medicinas' });
   await expect(medicines).toContainText('850 mg, 1 con el almuerzo');
   await expect(medicines).toContainText('ARCSA publicó el 2 de julio de 2025 un reporte de seguridad: Metformina');
+  await expect(medicines).toContainText('No dejes la medicina por tu cuenta, pregúntale a tu médico.');
   await expect(page.getByRole('region', { name: 'Alergias' })).toContainText('Dice que no tiene alergias conocidas.');
   await expect(page.getByRole('region', { name: 'Problemas de salud' })).toContainText('Sin información');
   await page.getByRole('button', { name: 'Volver a mi ficha' }).click();

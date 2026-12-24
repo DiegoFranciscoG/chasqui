@@ -150,7 +150,7 @@ $effect(() => {
   <Sheet
     opened={view.opened}
     now={view.now}
-    closeLabel={view.own ? 'Volver a mi ficha' : 'Cerrar la ficha'}
+    own={view.own}
     onClose={view.own ? () => write(null) : home}
   />
 {/if}

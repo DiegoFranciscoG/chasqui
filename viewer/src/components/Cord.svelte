@@ -6,10 +6,12 @@ import { cord } from '../lib/wool';
 /** Una parte de la ficha: su cuerda de lana y un nudo por cada dato. Sin datos, la cuerda cuelga lisa. */
 interface Props {
   section: Section;
+  /** La mira su dueño y no el médico: el aviso lleva el mismo consejo que en la app. */
+  own?: boolean;
   onRemove?: (id: string) => void;
   children?: Snippet;
 }
-let { section, onRemove, children }: Props = $props();
+let { section, own = false, onRemove, children }: Props = $props();
 let wool = $derived(cord(section.id));
 </script>
 
@@ -29,7 +31,10 @@ let wool = $derived(cord(section.id));
           {#if line.detail}<p class={{ strong: line.strong }}>{line.detail}</p>{/if}
           {#if line.code}<p class="code">{line.code}</p>{/if}
           {#if line.report}
-            <p class="report">{line.report.text}. <a href={line.report.url} rel="external">Leer el reporte</a></p>
+            <p class="report">
+              {line.report.text}. {#if own}No dejes la medicina por tu cuenta, pregúntale a tu médico.{/if}
+              <a href={line.report.url} rel="external">Leer el reporte</a>
+            </p>
           {/if}
           {#if onRemove}
             <button type="button" onclick={() => onRemove(line.id)}>Quitar<span class="visually-hidden"> {line.title}</span></button>
