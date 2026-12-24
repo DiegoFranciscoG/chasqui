@@ -1,0 +1,67 @@
+# Servidor de enlaces, página para médicos y una ficha ficticia para probar.
+#   cp .env.example .env   (y cambia la contraseña)
+#   docker compose up --build
+services:
+  db:
+    image: postgres:18.7-alpine3.25
+    environment:
+      POSTGRES_DB: chasqui
+      POSTGRES_USER: chasqui
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en .env}
+    volumes:
+      - datos:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chasqui -d chasqui"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      CHASQUI_DB_URL: jdbc:postgresql://db:5432/chasqui
+      CHASQUI_DB_USER: chasqui
+      CHASQUI_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      CHASQUI_PUBLIC_URL: http://localhost:8080
+      CHASQUI_VIEWER_ORIGINS: http://localhost:8081
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  viewer:
+    build:
+      context: .
+      dockerfile: viewer/Dockerfile
+    ports:
+      - "127.0.0.1:8081:8081"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Crea un enlace con la paciente ficticia, lo escribe en el registro y termina.
+  demo:
+    build:
+      context: .
+      dockerfile: viewer/Dockerfile
+      target: demo
+    environment:
+      CHASQUI_SERVER: http://server:8080
+      CHASQUI_VIEWER: http://localhost:8081
+    depends_on:
+      server:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  datos:

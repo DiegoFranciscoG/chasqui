@@ -1,0 +1,14 @@
+.git
+**/build
+**/node_modules
+**/dist
+**/coverage
+**/test-results
+**/playwright-report
+.gradle
+.kotlin
+.env
+mobile
+rxmodel
+docs
+ig
