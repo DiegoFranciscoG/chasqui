@@ -1,0 +1,190 @@
+/*
+ * Paleta de lana teñida: el amarillo de q'olle va de fondo y cada cuerda tiene el color de su tinte.
+ * El color nunca es la única pista: cada parte lleva también su nombre.
+ */
+:root {
+  --yellow: #f5b800;
+  --black: #16110d;
+  --crimson: #a50f34;
+  --paper: #ffffff;
+  --panel: #f1efeb;
+  --ink: #16110d;
+  --soft: #5b524a;
+  --line: #d5cfc7;
+  --allergies: #a50f34;
+  --medications: #123f94;
+  --conditions: #5e3417;
+  --results: #6b2f92;
+  --immunizations: #0f6142;
+  --display: "Special Gothic Expanded One", "Arial Black", sans-serif;
+  color-scheme: light dark;
+  font-family: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  font-size: 106.25%;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17120e;
+    --panel: #29221c;
+    --ink: #f4efe8;
+    --soft: #bdb1a5;
+    --line: #473d34;
+    --allergies: #ff8fa6;
+    --medications: #93b8ff;
+    --conditions: #e0b08a;
+    --results: #d0a6ef;
+    --immunizations: #7fd0a8;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--medications);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.2rem;
+  padding: 0.6rem 1.35rem;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.button.primary {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  text-decoration: none;
+}
+
+/* Sobre el amarillo la tinta es siempre negra, también en modo oscuro. */
+.on-yellow {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.on-yellow .button.primary {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--yellow);
+}
+
+.on-yellow :focus-visible {
+  outline-color: var(--black);
+}
+
+.alarm {
+  padding: 1.1rem 1.3rem 1.2rem;
+  background: var(--crimson);
+  color: #ffffff;
+}
+
+.alarm strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  min-height: 3.2rem;
+  padding: 0.5rem 0.85rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field small {
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media print {
+  :root {
+    font-size: 10.5pt;
+  }
+  .no-print {
+    display: none;
+  }
+}
