@@ -1,0 +1,53 @@
+# ---- Secretos y entorno
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+# ---- Kotlin / Gradle / Android
+.gradle/
+.kotlin/
+build/
+*.class
+*.log
+hs_err_pid*
+local.properties
+*.apk
+*.aab
+kotlin-js-store/
+# ---- iOS
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+# ---- Node
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+# ---- Guía FHIR
+ig/fsh-generated/
+ig/sitio/
+ig/output/
+ig/temp/
+ig/template/
+ig/input-cache/
+# ---- Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+rxmodel/data/
+# ---- IDE / SO
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
