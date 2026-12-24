@@ -48,7 +48,8 @@ class PrescriptionReader(private val model: RxModel) {
 
     /** Busca el nombre más parecido del catálogo. Si ninguno se parece lo suficiente no propone nada. */
     private fun match(name: String): MedicineEntry? =
-        Catalog.medicines.map { it to similarity(it.name, name) }
+        // El cuadro nacional pone sinónimos entre paréntesis, y en una receta casi nunca vienen.
+        Catalog.medicines.map { it to similarity(it.name.substringBefore(" ("), name) }
             .filter { (_, score) -> score >= CATALOG_MATCH }
             .maxByOrNull { (_, score) -> score }?.first
 

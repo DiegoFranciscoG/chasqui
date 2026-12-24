@@ -1,5 +1,11 @@
 package io.github.diegofranciscog.chasqui
 
+import io.github.diegofranciscog.chasqui.catalog.Catalog
+import io.github.diegofranciscog.chasqui.catalog.CatalogSource
+import io.github.diegofranciscog.chasqui.catalog.Listing
+import io.github.diegofranciscog.chasqui.catalog.OfficialCatalog
+import io.github.diegofranciscog.chasqui.catalog.OfficialMedicine
+import io.github.diegofranciscog.chasqui.model.PartialDate
 import io.github.diegofranciscog.chasqui.rx.PrescribedMedicine
 import io.github.diegofranciscog.chasqui.rx.PrescriptionReader
 import io.github.diegofranciscog.chasqui.rx.RxModel
@@ -54,6 +60,19 @@ class PrescriptionReaderTest {
         assertEquals(PrescribedMedicine("Amoxicilina", read[0].match, "500 mg", "1 cápsula cada 8 horas por 7 días"), read[0])
         assertEquals("400 mg", read[1].strength)
         assertEquals("1 tableta cada 8 horas por 3 días", read[1].dosage)
+    }
+
+    @Test
+    fun findsAMedicineWhoseOfficialNameCarriesASynonym() {
+        val official = OfficialMedicine("A03BB01", "Butilescopolamina (N-butilbromuro de hioscina)", listOf("10 mg"))
+        val source = CatalogSource("Cuadro", "https://www.conasa.gob.ec/c.pdf")
+        Catalog.install(OfficialCatalog(1, PartialDate("2026-12-24"), Listing(source, "2026-12-24", listOf(official))))
+        try {
+            val read = reader.read("Rp.\n1. Butilescopolamina 10 mg tabletas #10\nTomar 1 tableta cada 8 horas por 3 días").single()
+            assertEquals("A03BB01", read.match?.atc)
+        } finally {
+            Catalog.reset()
+        }
     }
 
     @Test
