@@ -1,0 +1,29 @@
+[project]
+name = "sources"
+version = "1.0.0"
+description = "Lee el Cuadro Nacional de Medicamentos Básicos y los reportes de seguridad de ARCSA, y publica una lista para la app y la web"
+requires-python = ">=3.12"
+dependencies = ["pdfplumber==0.11.11"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "reportlab>=4.4", "ruff>=0.14"]
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# El español usa letras que RUF001-003 toman por errores; los textos largos son datos.
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "RUF005"]
