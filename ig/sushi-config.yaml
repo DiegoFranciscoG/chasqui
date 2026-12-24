@@ -1,0 +1,24 @@
+id: io.github.diegofranciscog.chasqui
+canonical: https://diegofranciscog.github.io/chasqui/fhir
+name: ResumenSaludEcuador
+title: Resumen de salud del paciente para Ecuador
+description: >-
+  Propuesta abierta para escribir en FHIR R4 el resumen de salud que un paciente lleva consigo en Ecuador.
+  Parte del International Patient Summary y agrega la cédula, los catálogos de uso local y la regla de que
+  ninguna sección obligatoria se quede en silencio. No es una norma del Ministerio de Salud Pública ni de HL7.
+status: draft
+experimental: true
+version: 0.1.0
+fhirVersion: 4.0.1
+copyrightYear: 2026+
+releaseLabel: borrador
+license: MIT
+jurisdiction: urn:iso:std:iso:3166#EC "Ecuador"
+publisher:
+  name: Diego Francisco Granda Zhingre
+  url: https://github.com/DiegoFranciscoG
+dependencies:
+  hl7.fhir.uv.ips:
+    version: 2.0.0
+    reason: Los perfiles de esta guía restringen los del International Patient Summary.
+FSHOnly: false

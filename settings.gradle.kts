@@ -13,4 +13,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "chasqui"
 
-include(":core", ":data", ":server")
+include(":core", ":data", ":server", ":conformance")

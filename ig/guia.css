@@ -1,0 +1,269 @@
+/* Mismo material que la app: amarillo de q'olle, letra ancha y la cuerda de lana del tema de cada página. */
+@font-face {
+  font-family: "Special Gothic Expanded One";
+  src: url("letra/titulo.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("letra/texto.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --paper: #ffffff;
+  --panel: #f1efeb;
+  --ink: #16110d;
+  --soft: #5b524a;
+  --line: #d5cfc7;
+  color-scheme: light dark;
+  font: 106.25% / 1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17120e;
+    --panel: #29221c;
+    --ink: #f4efe8;
+    --soft: #bdb1a5;
+    --line: #473d34;
+  }
+}
+
+*,
+*::before {
+  box-sizing: border-box;
+}
+
+body {
+  --cord: url("lana/principal.webp");
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.alergias {
+  --cord: url("lana/alergias.webp");
+  --tip: url("lana/alergias-punta.webp");
+}
+
+.medicinas {
+  --cord: url("lana/medicinas.webp");
+  --tip: url("lana/medicinas-punta.webp");
+}
+
+.problemas {
+  --cord: url("lana/problemas.webp");
+  --tip: url("lana/problemas-punta.webp");
+}
+
+.examenes {
+  --cord: url("lana/examenes.webp");
+  --tip: url("lana/examenes-punta.webp");
+}
+
+.vacunas {
+  --cord: url("lana/vacunas.webp");
+  --tip: url("lana/vacunas-punta.webp");
+}
+
+.principal {
+  --cord: url("lana/principal.webp");
+}
+
+header,
+main,
+footer {
+  padding-inline: max(1.25rem, (100vw - 68rem) / 2);
+}
+
+/* La cuerda principal cierra la portada y de ella cuelga la del tema. */
+header {
+  padding-block: 1.25rem 4.25rem;
+  background: url("lana/horizontal.webp") left bottom / auto 2rem repeat-x #f5b800;
+  color: #16110d;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+nav a {
+  padding-block: 0.4rem;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: "Special Gothic Expanded One", "Arial Black", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 17ch;
+  font-size: clamp(2.1rem, 1.2rem + 4vw, 4.25rem);
+}
+
+header p {
+  max-width: 60ch;
+  margin: 1.25rem 0 0;
+  font-size: 1.15rem;
+}
+
+main {
+  padding-block: 2.5rem 4rem;
+}
+
+h2 {
+  margin: 3.5rem 0 1rem;
+  font-size: 1.6rem;
+}
+
+main > p {
+  max-width: 68ch;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.partes {
+  display: grid;
+  gap: 2rem 3rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada parte de la ficha cuelga de su cuerda, como en la app. */
+.partes li {
+  position: relative;
+  padding: 0.25rem 0 0.75rem 3rem;
+}
+
+.partes li::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1.75rem;
+  background: var(--cord) center top / 100% auto repeat-y;
+  content: "";
+}
+
+.partes a {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.partes p {
+  max-width: 60ch;
+  margin: 0.35rem 0 0;
+}
+
+.tabla {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.7rem 1.25rem 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  border-bottom: 3px solid var(--ink);
+}
+
+tbody th {
+  font-weight: 400;
+}
+
+tbody th code {
+  white-space: nowrap;
+}
+
+code,
+pre {
+  font: 0.92em / 1.5 ui-monospace, "Cascadia Mono", Menlo, monospace;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  background: var(--panel);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.regla {
+  margin-top: 1.5rem;
+}
+
+.regla h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.regla p {
+  max-width: 68ch;
+  margin: 0.35rem 0;
+}
+
+footer {
+  padding-block: 2rem 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+
+footer p {
+  max-width: 75ch;
+}
+
+@media (min-width: 48rem) {
+  main {
+    position: relative;
+  }
+
+  body:not(.principal) main::before {
+    position: absolute;
+    top: -0.75rem;
+    right: max(1.25rem, (100vw - 68rem) / 2);
+    width: 2.25rem;
+    height: 11rem;
+    background:
+      var(--tip) center bottom / 100% auto no-repeat,
+      var(--cord) center top / 100% auto repeat-y content-box;
+    content: "";
+  }
+
+  .partes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
