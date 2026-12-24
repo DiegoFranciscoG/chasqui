@@ -21,6 +21,10 @@ RUN cd viewer && npm run build
 
 # Sube la ficha ficticia al servidor de enlaces y termina.
 FROM node:24.24.0-alpine3.25 AS demo
+# Parches del sistema. npm y yarn vienen en la imagen base y aquí no se usan.
+RUN apk upgrade --no-cache \
+  && rm -rf /usr/local/lib/node_modules /opt/yarn-* \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
 WORKDIR /src/viewer
 COPY --from=core /src/core/build/dist/js/productionLibrary ../core/build/dist/js/productionLibrary
 COPY viewer/scripts scripts
