@@ -39,11 +39,9 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: "21"
-          cache: gradle
+      # macos-26 ya trae Java 21 como versión por defecto: no hace falta descargarlo.
+      - name: Comprobar que hay Java 21
+        run: java -version 2>&1 | grep 'version "21'
       - name: Crear el proyecto de Xcode
         run: |
           brew install xcodegen
