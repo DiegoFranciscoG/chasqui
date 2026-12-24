@@ -88,6 +88,8 @@ class AppFlowTest {
         rule.waitUntil(10_000) { services.catalogs.official.value != null }
         list.performScrollToNode(hasText("ARCSA publicó en noviembre de 2026", substring = true))
         rule.onNode(hasText("No dejes la medicina por tu cuenta", substring = true)).assertIsDisplayed()
+        // Según el alto del texto, el enlace puede quedar debajo del borde.
+        list.performScrollToNode(hasText("Leer el reporte"))
         rule.onNodeWithText("Leer el reporte").assertIsDisplayed()
         rule.onNode(hasText("reporte viejo", substring = true)).assertDoesNotExist()
     }
