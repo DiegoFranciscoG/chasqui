@@ -43,8 +43,8 @@ const parts = [
   valueSet(
     'MedicinasEc',
     'medicinas-ec',
-    'Medicinas frecuentes',
-    'Principios activos en ATC, tomados de compras públicas y de uso común en el país. Lista de partida, no el cuadro básico completo.',
+    'Medicinas del cuadro nacional y otras de uso común',
+    'Principios activos en ATC: los del Cuadro Nacional de Medicamentos Básicos, 12.ª revisión (CONASA, 2026), más otros de venta frecuente en el país.',
     rows('medicines').map(([code]) => ['$atc', code]),
   ),
   valueSet(

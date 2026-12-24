@@ -19,6 +19,8 @@ STRENGTH = re.compile(r"[\d(][^•]{0,38}")
 WORDS = {"mg", "mcg", "g", "ml", "mEq", "UI", "U", "dosis", "hora", "varillas", "de", "que", "equivale", "a"}
 LOOSE = re.compile(r"\b(?:mg|mcg|g|ml|UI|U) \d")
 INSULIN = "A10A"
+# La app tiene su propia lista de vacunas, con el nombre que trae el carné.
+VACCINES = "J07"
 USES = {
     "oftalmic": " (para los ojos)",
     "cutane": " (para la piel)",
@@ -94,7 +96,9 @@ def _medicine_rows(table: list[list[str | None]]):
         if not atc and not name.strip():
             # Celdas unidas: otra presentación de la medicina de arriba.
             atc, name = last
-        if ATC.fullmatch(atc):
+        if atc.startswith(VACCINES):
+            last = (atc, name)
+        elif ATC.fullmatch(atc):
             last = (atc, name)
             yield atc, _name(name), squeeze(form), _strength(atc, strength)
         elif re.search(r"\d", strength):

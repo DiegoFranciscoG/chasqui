@@ -32,7 +32,7 @@ val DemoPatient = PatientSummary(
         Medication("m1", atc("Losartán", "C09CA01"), "50 mg", "1 tableta cada mañana", PartialDate("2016")),
         Medication("m2", atc("Metformina", "A10BA02"), "850 mg", "1 tableta con el desayuno y la merienda", PartialDate("2014-05")),
         Medication("m3", atc("Atorvastatina", "C10AA05"), "20 mg", "1 tableta en la noche", PartialDate("2019")),
-        Medication("m4", atc("Levotiroxina", "H03AA01"), "75 mcg", "1 tableta en ayunas", PartialDate("2021-02")),
+        Medication("m4", atc("Levotiroxina sódica", "H03AA01"), "75 mcg", "1 tableta en ayunas", PartialDate("2021-02")),
     ),
     conditions = listOf(
         Condition("c1", icd10("Hipertensión esencial", "I10"), PartialDate("2009")),

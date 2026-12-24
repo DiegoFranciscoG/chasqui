@@ -36,8 +36,12 @@ describe('lista oficial', () => {
     const catalog = await loadCatalog();
     expect(catalog?.medicines).toMatchObject({ count: 3, readOn: '2026-12-24' });
     expect(catalog?.reports?.items.map(({ number }) => number)).toEqual([118, 102, 99]);
-    expect(suggest('medicine', 'aprep')).toEqual([
-      { concept: { text: 'Aprepitant', system: 'ATC', code: 'A04AD12' }, strengths: ['80 mg', '125 mg'] },
+    expect(suggest('medicine', 'bupropi')).toEqual([
+      {
+        concept: { text: 'Bupropion', system: 'ATC', code: 'N06AX12' },
+        strengths: ['150 mg', '300 mg'],
+        presentation: null,
+      },
     ]);
   });
 

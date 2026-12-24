@@ -1,158 +1,537 @@
 atc,name,strengths,source
-A02AF01,Magaldrato con simeticona,,sercop
+A02AF01,Magaldrato con simeticona (Hidróxido de Al y Mg),(800 mg +60 mg)/10 ml,cnmb
 A02BA02,Ranitidina,150 mg;300 mg,atc
-A02BC01,Omeprazol,20 mg,sercop
+A02BC01,Omeprazol,20 mg;10 mg/5 ml;40 mg,cnmb
 A02BC02,Pantoprazol,20 mg;40 mg,atc
 A02BC05,Esomeprazol,20 mg;40 mg,atc
-A03BB01,Butilescopolamina,10 mg,sercop
-A03FA01,Metoclopramida,10 mg,atc
+A03BA01,Atropina,1 mg/ml,cnmb
+A03BB01,Butilescopolamina (N-butilbromuro de hioscina),20 mg/ml;10 mg,cnmb
+A03FA01,Metoclopramida,10 mg;5 mg/ml,cnmb
 A03FA03,Domperidona,10 mg,atc
-A04AA01,Ondansetrón,4 mg;8 mg,sercop
-A06AD11,Lactulosa,65 %,atc
-A07CA,Sales de rehidratación oral,,sercop
-A07DA03,Loperamida,2 mg,atc
-A07EC02,Mesalazina,500 mg,sercop
-A10AB01,Insulina humana regular,100 UI/ml,atc
-A10AC01,Insulina humana NPH,100 UI/ml,atc
-A10AE04,Insulina glargina,100 UI/ml,sercop
-A10BA02,Metformina,500 mg;750 mg;850 mg;1000 mg,sercop
+A04AA01,Ondansetrón,4 mg;8 mg;0.16 mg/ml;2 mg/ml,cnmb
+A04AD12,Aprepitant,80 mg;125 mg,cnmb
+A06AD11,Lactulosa,65 %,cnmb
+A06AD65,Macrogol (polietilenglicol) en combinaciones,,cnmb
+A06AG04,Glicerol,0.88 g - 3 g,cnmb
+A07AA02,Nistatina,100000 UI/ml,cnmb
+A07BA01,Carbón medicinal (activado),,cnmb
+A07CA,Sales de rehidratación oral,,cnmb
+A07DA03,Loperamida,2 mg,cnmb
+A07EC01,Sulfasalazina,500 mg,cnmb
+A07EC02,Mesalazina,500 mg;1 g;2 g;1 g - 4 g,cnmb
+A09AA02,"Multienzimas (lipasa, proteasa, amilasa)",,cnmb
+A10AB01,Insulina humana,100 UI/ml,cnmb
+A10AB04,Insulina ultrarrápida (lispro),100 UI/ml,cnmb
+A10AB05,Insulina ultrarrápida (asparta),100 UI/ml,cnmb
+A10AC01,Insulina humana NPH (acción intermedia),100 UI/ml,cnmb
+A10AE04,Insulina glargina,100 UI/ml - 300 UI/ml;100 UI/ml,cnmb
+A10BA02,Metformina,500 mg - 1000 mg;500 mg;750 mg;850 mg;1000 mg,cnmb
 A10BB01,Glibenclamida,5 mg,atc
-A10BK03,Empagliflozina,10 mg;25 mg,atc
-A11CC04,Calcitriol,0.5 mcg,sercop
+A10BB09,Gliclazida,30 mg;60 mg,cnmb
+A10BK01,Dapagliflozina,10 mg,cnmb
+A10BK03,Empagliflozina,10 mg;25 mg,cnmb
+A11AA03,"Multivitaminas y otros minerales, incluido combinaciones",,cnmb
+A11CA01,Retinol (Vitamina A),50000 UI,cnmb
+A11CC04,Calcitriol,0.5 mcg,cnmb
 A11CC05,Colecalciferol,1000 UI;2000 UI,atc
-A11DB,Complejo B,,sercop
-A11GA01,Ácido ascórbico,500 mg;1 g,atc
-A12CB01,Sulfato de zinc,2 mg/ml;5 mg/ml,sercop
-B01AA03,Warfarina,5 mg,atc
-B01AC04,Clopidogrel,75 mg;300 mg,sercop
-B01AC06,Ácido acetilsalicílico,81 mg;100 mg,sercop
-B01AC24,Ticagrelor,90 mg,sercop
-B01AF01,Rivaroxabán,2.5 mg;10 mg;15 mg;20 mg,sercop
-B02AA02,Ácido tranexámico,500 mg,sercop
-B03AA07,Sulfato ferroso,50 mg;100 mg,sercop
-B03AD,Hierro con ácido fólico,60 mg + 400 mcg,sercop
-B03BB01,Ácido fólico,1 mg;5 mg,sercop
-C01AA05,Digoxina,0.25 mg,sercop
-C01BD01,Amiodarona,200 mg,sercop
-C01DA14,Mononitrato de isosorbida,20 mg,sercop
-C02AB01,Metildopa,500 mg,sercop
+A11DA01,Tiamina (Vitamina B1),50 mg;50 mg/ml,cnmb
+A11DB,Complejo B,,cnmb
+A11GA01,Ácido ascórbico (Vitamina C),100 mg/ml;500 mg;1 g,cnmb
+A11HA02,Piridoxina (Vitamina B6),100 mg;150 mg/ml,cnmb
+A11JA,Combinaciones de vitaminas compatibles con NPT,,cnmb
+A12AA03,Gluconato de calcio,10 %,cnmb
+A12AA04,Carbonato de calcio,500 mg,cnmb
+A12CB01,Sulfato de Zinc,2 mg/ml;5 mg/ml;20 mg/5 ml;20 mg,cnmb
+B01AA03,Warfarina,1 mg - 5 mg;5 mg,cnmb
+B01AB01,Heparina (no fraccionada),5000 UI/ml,cnmb
+B01AB05,Enoxaparina,2000 UI - 10000 UI (20 mg - 100 mg),cnmb
+B01AC04,Clopidogrel,75 mg;300 mg,cnmb
+B01AC06,Ácido acetilsalicílico,100 mg;81 mg,cnmb
+B01AC17,Tirofibán,0.25 mg/ml,cnmb
+B01AC24,Ticagrelor,60 mg;90 mg,cnmb
+B01AD01,Estreptoquinasa,1500000 UI,cnmb
+B01AD02,Alteplasa,50 mg,cnmb
+B01AF01,Rivaroxabán,2.5 mg - 20 mg;2.5 mg;10 mg;15 mg;20 mg,cnmb
+B01AF02,Apixabán,5 mg,cnmb
+B02AA02,Ácido tranexámico,250 mg;500 mg;100 mg/ml,cnmb
+B02BA01,Fitomenadiona,10 mg/ml,cnmb
+B02BB01,Fibrinógeno Humano (Factor I),1 g,cnmb
+B02BD01,"Factor de coagulación IX, II, VII y X, en combinación (complejo de Protrombina Humana)",,cnmb
+B02BD02,Factor de coagulación VIII plasmático,250 UI - 2000 UI,cnmb
+B02BD04,Factor de coagulación IX plasmático,250 UI - 1200 UI,cnmb
+B02BD06,Factor de von Willebrand F(vW) + factor VIII de la coagulación (FVIII),500 UI + 500 UI;1000 UI + 1000 UI,cnmb
+B02BX05,Eltrombopag,25 mg;50 mg,cnmb
+B02BX06,Emicizumab,30 mg/ml;150 mg/ml,cnmb
+B03AA07,Sulfato ferroso,50 mg;100 mg,cnmb
+B03AC,Hierro sacarato (complejo de sacarosa e hidróxido de hierro III),,cnmb
+B03AD,Sales de hierro + ácido fólico,60 mg + 400 mcg,cnmb
+B03AE04,"Hierro, multivitaminas y minerales",,cnmb
+B03BB01,Ácido fólico,1 mg;5 mg,cnmb
+B03XA01,Eritropoyetina (epoetina),2000 UI - 30000 UI,cnmb
+B05AA01,Albúmina humana,20 %,cnmb
+B05AA06,Agentes de gelatina,3.5 %;4 %;5.5 %,cnmb
+B05BA01,Aminoácidos,10 %;15 %,cnmb
+B05BA02,Emulsiones grasas (lípidos),10 %;20 %,cnmb
+B05BA03,Carbohidratos (dextrosa en agua),5 %;10 %;50 %,cnmb
+B05BB02,Electrolitos con carbohidratos (dextrosa en solución salina),5 % + 0.9 %,cnmb
+B05BC01,Manitol,20 %,cnmb
+B05CB01,Cloruro de sodio,0.9 %,cnmb
+B05CB10,Combinaciones (lactato de Ringer),,cnmb
+B05DB,Soluciones hipertónicas (diálisis peritoneal),1.5 % - 4.5 %,cnmb
+B05XA01,Cloruro de potasio,2 mEq/ml,cnmb
+B05XA02,Bicarbonato de sodio,1 mEq/ml (8.4 %),cnmb
+B05XA03,Cloruro de sodio,3.4 mEq/ml (20 %),cnmb
+B05XA05,Sulfato de magnesio (heptahidratado),20 %,cnmb
+B05XX,Oligoelementos,,cnmb
+C01AA05,Digoxina,62.5 mcg;250 mcg;50 mcg/ml;0.25 mg/ml;0.25 mg,cnmb
+C01BD01,Amiodarona,200 mg;50 mg/ml,cnmb
+C01CA03,Norepinefrina,1 mg/ml,cnmb
+C01CA04,Dopamina,40 mg/ml,cnmb
+C01CA07,Dobutamina,50 mg/ml,cnmb
+C01CA24,Epinefrina (adrenalina),1 mg/ml,cnmb
+C01CA26,Efedrina,60 mg/ml,cnmb
+C01CX08,Levosimendán,2.5 mg/ml,cnmb
+C01DA02,Trinitrato de glicerilo (nitroglicerina),5 mg/ml,cnmb
+C01DA08,Dinitrato de isosorbida,5 mg,cnmb
+C01DA14,Mononitrato de isosorbida,20 mg,cnmb
+C01EA01,Alprostadil,20 mcg/ml;500 mcg/ml,cnmb
+C01EB10,Adenosina,3 mg/ml,cnmb
+C02AB01,Metildopa (levógira),250 mg;500 mg,cnmb
+C02CA04,Doxazosina,2 mg;4 mg,cnmb
+C02DB02,Hidralazina,50 mg;20 mg/ml,cnmb
+C02DD01,Nitroprusiato sódico,50 mg,cnmb
 C03AA03,Hidroclorotiazida,12.5 mg;25 mg,atc
-C03BA04,Clortalidona,25 mg;50 mg,sercop
-C03CA01,Furosemida,40 mg,atc
-C03DA01,Espironolactona,25 mg;100 mg,sercop
-C07AA05,Propranolol,40 mg,atc
+C03BA04,Clortalidona,25 mg;50 mg,cnmb
+C03CA01,Furosemida,40 mg;10 mg/ml,cnmb
+C03DA01,Espironolactona,25 mg;100 mg,cnmb
+C03DA05,Finerenona,10 mg;20 mg,cnmb
+C05BB02,Polidocanol,3 %,cnmb
+C07AA05,Propranolol,10 mg;40 mg;80 mg;1 mg/ml,cnmb
 C07AB02,Metoprolol,50 mg;100 mg,atc
-C07AB03,Atenolol,50 mg;100 mg,sercop
+C07AB03,Atenolol,50 mg;100 mg,cnmb
 C07AB07,Bisoprolol,2.5 mg;5 mg;10 mg,atc
-C07AG02,Carvedilol,6.25 mg;12.5 mg;25 mg,sercop
-C08CA01,Amlodipina,5 mg;10 mg,sercop
-C08CA05,Nifedipina,10 mg;30 mg,atc
-C08DB01,Diltiazem,60 mg;120 mg,sercop
+C07AG01,Labetalol,200 mg;5 mg/ml,cnmb
+C07AG02,Carvedilol,6.25 mg - 25 mg;6.25 mg;12.5 mg;25 mg,cnmb
+C08CA01,Amlodipina,5 mg;10 mg,cnmb
+C08CA05,Nifedipina,10 mg;30 mg,cnmb
+C08CA06,Nimodipina,60 mg,cnmb
+C08DB01,Diltiazem,60 mg;90 mg;120 mg;5 mg/ml;25 mg,cnmb
 C09AA01,Captopril,25 mg;50 mg,atc
-C09AA02,Enalapril,5 mg;10 mg;20 mg,sercop
-C09CA01,Losartán,50 mg;100 mg,sercop
+C09AA02,Enalapril,5 mg;10 mg;20 mg;1.25 mg/ml,cnmb
+C09CA01,Losartán,50 mg;100 mg,cnmb
 C09CA03,Valsartán,80 mg;160 mg,atc
 C09CA07,Telmisartán,40 mg;80 mg,atc
-C10AA01,Simvastatina,20 mg;40 mg,sercop
-C10AA05,Atorvastatina,10 mg;20 mg;40 mg;80 mg,sercop
+C09DB04,Telmisartán + amlodipino,80 mg + 10 mg;80 mg + 5 mg;40 mg + 10 mg;40 mg + 5 mg,cnmb
+C10AA01,Simvastatina,20 mg;40 mg,cnmb
+C10AA05,Atorvastatina,20 mg;40 mg;80 mg;10 mg,cnmb
 C10AA07,Rosuvastatina,10 mg;20 mg,atc
-C10AB04,Gemfibrozilo,600 mg,atc
-D01AC01,Clotrimazol crema,1 %,sercop
-D01BA02,Terbinafina,1 %;250 mg,sercop
-D06AX01,Ácido fusídico,2 %,sercop
-D06BA01,Sulfadiazina de plata,1 %,sercop
-D07AA02,Hidrocortisona crema,1 %,sercop
-D07AC01,Betametasona crema,0.1 %,sercop
-D10AD03,Adapaleno,0.1 %,sercop
-D10AE01,Peróxido de benzoilo,5 %;10 %,sercop
-D10AF01,Clindamicina tópica,1 %,sercop
-G01AF02,Clotrimazol vaginal,500 mg,sercop
-G02CB03,Cabergolina,0.5 mg,sercop
-G03AA07,Levonorgestrel con etinilestradiol,150 mcg + 30 mcg,atc
-G03AC08,Etonogestrel implante,68 mg,atc
-G03AD01,Levonorgestrel,1.5 mg,sercop
-G04BE03,Sildenafilo,50 mg,sercop
-G04CA02,Tamsulosina,0.4 mg,sercop
-H02AB02,Dexametasona,4 mg;8 mg,sercop
-H02AB07,Prednisona,5 mg;20 mg,sercop
-H03AA01,Levotiroxina,50 mcg;75 mcg;100 mcg;125 mcg;150 mcg,sercop
-J01AA02,Doxiciclina,100 mg,sercop
-J01CA04,Amoxicilina,500 mg;250 mg/5 ml,sercop
+C10AB04,Gemfibrozilo,600 mg,cnmb
+D01AA20,Zinc + Nistatina,,cnmb
+D01AC01,Clotrimazol (para la piel),1 %,cnmb
+D01AE15,Terbinafina (para la piel),1 %,cnmb
+D01BA01,Griseofulvina,125 mg - 500 mg,cnmb
+D01BA02,Terbinafina,250 mg;1 %,cnmb
+D02AB,Zinc,,cnmb
+D02AE01,Urea (carbamida),5 % - 20 %,cnmb
+D03AX12,Trolamina,0.67 %,cnmb
+D04AB01,Lidocaína (para la piel),2 %;5 %;10 %,cnmb
+D05AA,Alquitrán de hulla,5 %,cnmb
+D05AX52,Calcipotriol + Betametasona dipropionato,(50 mcg + 0.5 mg) /g,cnmb
+D06AX01,Ácido fusídico,2 %,cnmb
+D06BA01,Sulfadiazina de plata,1 %,cnmb
+D07AA02,Hidrocortisona (para la piel),0.5 %;1 %,cnmb
+D07AC01,Betametasona (para la piel),0.05 %;0.1 %,cnmb
+D10AD03,Adapaleno,0.1 %,cnmb
+D10AD04,Isotretinoína,10 mg;20 mg,cnmb
+D10AE01,Peróxido de benzoilo,5 %;10 %,cnmb
+D10AF01,Clindamicina (para la piel),1 %,cnmb
+D10AF02,Eritromicina (para la piel),4 %,cnmb
+G01AA10,Clindamicina (vaginal),100 mg,cnmb
+G01AF01,Metronidazol (vaginal),500 mg;1000 mg,cnmb
+G01AF02,Clotrimazol (vaginal),100 mg - 500 mg;1 %;2 %;500 mg,cnmb
+G02AB01,Metilergometrina,0.125 mg;0.2 mg/ml,cnmb
+G02AB03,Ergometrina,0.125 mg;0.2 mg/ml,cnmb
+G02AD06,Misoprostol,200 mcg,cnmb
+G02CB03,Cabergolina,0.5 mg,cnmb
+G03AA05,Estradiol valerato + noretisterona enantato,(5 mg + 50 mg)/ml,cnmb
+G03AA07,Levonorgestrel + etinilestradiol,150 mcg + 30 mcg,cnmb
+G03AC03,Levonorgestrel,0.03 mg;150 mg (2 varillas de 75 mg);52 mg,cnmb
+G03AC08,Etonogestrel (implante),68 mg,atc
+G03AD01,Levonorgestrel,0.75 mg;1.5 mg,cnmb
+G03BA03,Testosterona,250 mg/ml,cnmb
+G03CA03,Estradiol,1 mg;3.9 mg,cnmb
+G03CA04,Estriol,0.1 %,cnmb
+G03DA04,Progesterona,100 mg,cnmb
+G03FA12,Medroxiprogesterona + estrógenos conjugados,2.5 mg + 0.625 mg,cnmb
+G03GB02,Clomifeno,50 mg,cnmb
+G03XB01,Mifepristona,200 mg,cnmb
+G04BD10,Darifenacina,7.5 mg;15 mg,cnmb
+G04BE03,Sildenafilo,25 mg - 100 mg;50 mg,cnmb
+G04CA02,Tamsulosina,0.4 mg,cnmb
+G04CB02,Dutasterida,0.5 mg,cnmb
+H01AB01,Tirotropina alfa,0.9 mg,cnmb
+H01AC01,Somatropina,1.33 mg - 20 mg,cnmb
+H01BA01,Vasopresina (Argipresina),20 UI/ml,cnmb
+H01BA02,Desmopresina,0.1 mg;100 mcg/ml;15 mcg/ml,cnmb
+H01BA04,Terlipresina,1 mg que equivale a 0.86 mg,cnmb
+H01BB02,Oxitocina,10 UI/ml,cnmb
+H01CB02,Octreotida,0.1 mg/ml;20 mg;30 mg,cnmb
+H02AA02,Fludrocortisona,0.1 mg,cnmb
+H02AB01,Betametasona,4 mg/ml,cnmb
+H02AB02,Dexametasona,4 mg;8 mg;4 mg/ml,cnmb
+H02AB04,"Metilprednisolona, acetato",40 mg/ml;80 mg/ml;125 mg;500 mg,cnmb
+H02AB06,Prednisolona,5 mg;20 mg,cnmb
+H02AB07,Prednisona,5 mg;20 mg,cnmb
+H02AB09,Hidrocortisona,5 mg - 20 mg;100 mg;500 mg,cnmb
+H03AA01,Levotiroxina sódica,25 mcg - 200 mcg;50 mcg;75 mcg;100 mcg;125 mcg;150 mcg,cnmb
+H03BB02,Tiamazol (metimazoll),5 mg,cnmb
+H04AA01,Glucagón,1 mg (1 UI),cnmb
+H05BX02,Paricalcitol,5 mcg/ml,cnmb
+J01AA02,Doxiciclina,100 mg,cnmb
+J01AA12,Tigeciclina,50 mg,cnmb
+J01CA01,Ampicilina,500 mg;1000 mg,cnmb
+J01CA04,Amoxicilina,500 mg;100 mg/ml;250 mg/5 ml,cnmb
+J01CE01,Bencilpenicilina (Penicilina G cristalina),1000000 UI;5000000 UI,cnmb
 J01CE02,Fenoximetilpenicilina,500 mg,atc
-J01CE08,Penicilina G benzatínica,1200000 UI;2400000 UI,atc
-J01CF01,Dicloxacilina,500 mg;250 mg/5 ml,sercop
-J01CR02,Amoxicilina con ácido clavulánico,500 mg + 125 mg;875 mg + 125 mg;250 mg + 62.5 mg/5 ml,sercop
-J01DB01,Cefalexina,500 mg;250 mg/5 ml,atc
-J01DC02,Cefuroxima,500 mg;250 mg/5 ml;125 mg/5 ml,sercop
-J01DD04,Ceftriaxona,1 g,atc
-J01EE01,Cotrimoxazol,400 mg + 80 mg;800 mg + 160 mg,sercop
-J01FA09,Claritromicina,500 mg,sercop
-J01FA10,Azitromicina,500 mg;200 mg/5 ml,sercop
-J01FF01,Clindamicina,300 mg,sercop
-J01MA02,Ciprofloxacina,500 mg,sercop
-J01MA12,Levofloxacina,500 mg;750 mg,sercop
-J01XE01,Nitrofurantoína,100 mg;25 mg/5 ml,sercop
-J01XX01,Fosfomicina,3 g,atc
-J01XX08,Linezolid,600 mg,sercop
-J02AC01,Fluconazol,150 mg,sercop
-J05AB01,Aciclovir,200 mg;400 mg;800 mg,sercop
-J05AH02,Oseltamivir,75 mg,sercop
-J05AR10,Lopinavir con ritonavir,200 mg + 50 mg,sercop
-L01BA01,Metotrexato,2.5 mg,sercop
-L04AX01,Azatioprina,50 mg,sercop
-M01AB05,Diclofenaco,50 mg;75 mg;100 mg,atc
-M01AB15,Ketorolaco,10 mg,atc
+J01CE08,Bencilpenicilina benzatínica (Penicilina G benzatínica),600000 UI - 2400000 UI;1200000 UI;2400000 UI,cnmb
+J01CF01,Dicloxacilina,500 mg;125 mg/5 ml;250 mg/5 ml,cnmb
+J01CF04,Oxacilina,1000 mg,cnmb
+J01CR01,Ampicilina + sulbactam,1000 mg + 500 mg,cnmb
+J01CR02,Amoxicilina + ácido clavulánico,500 mg + 125 mg;(125 mg + 31.25 mg) /5 ml;(250 mg + 62.5 mg) /5 ml;1000 mg + 200 mg;875 mg + 125 mg;250 mg + 62.5 mg/5 ml,cnmb
+J01CR04,Sultamicilina,375 mg;750 mg,cnmb
+J01CR05,Piperacilina + tazobactam,4000 mg + 500 mg,cnmb
+J01DB01,Cefalexina,500 mg;250 mg/5 ml,cnmb
+J01DB04,Cefazolina,1000 mg,cnmb
+J01DC02,Cefuroxima,125 mg/5 ml;250 mg/5 ml;250 mg;500 mg;750 mg,cnmb
+J01DD01,Cefotaxima,1000 mg,cnmb
+J01DD02,Ceftazidima,500 mg;1000 mg,cnmb
+J01DD04,Ceftriaxona,500 mg;1000 mg;1 g,cnmb
+J01DD52,Ceftazidima + avibactam,2000 mg + 500 mg,cnmb
+J01DE01,Cefepima,1000 mg,cnmb
+J01DH02,Meropenem,500 mg;1000 mg,cnmb
+J01DH51,Imipenem + cilastatina,500 mg + 500 mg,cnmb
+J01EC02,Sulfadiazina,500 mg,cnmb
+J01EE01,Cotrimoxazol (Sulfametoxazol + Trimetoprim),(200 mg + 40 mg)/5 ml;400 mg + 80 mg;800 mg + 160 mg,cnmb
+J01FA01,Eritromicina,250 mg;500 mg;200 mg/5 ml;400 mg/5 ml,cnmb
+J01FA02,Espiramicina,3000000 UI,cnmb
+J01FA09,Claritromicina,500 mg;125 mg/5 ml;250 mg/5 ml,cnmb
+J01FA10,Azitromicina,250 mg;500 mg;200 mg/5 ml,cnmb
+J01FF01,Clindamicina,300 mg;150 mg/ml,cnmb
+J01GA01,Estreptomicina,1000 mg,cnmb
+J01GB01,Tobramicina,60 mg/ml;28 mg,cnmb
+J01GB03,Gentamicina,10 mg/ml - 140 mg/ml,cnmb
+J01GB06,Amikacina,50 mg/ml - 250 mg/ml,cnmb
+J01MA02,Ciprofloxacina,500 mg;2 mg/ml;10 mg/ml;20 mg/ml,cnmb
+J01MA12,Levofloxacina,250 mg;500 mg;5 mg/ml;750 mg,cnmb
+J01XA01,Vancomicina,500 mg;1000 mg,cnmb
+J01XB01,Colistina,100 mg,cnmb
+J01XD01,Metronidazol,5 mg/ml,cnmb
+J01XE01,Nitrofurantoína,5 mg/ml;100 mg;25 mg/5 ml,cnmb
+J01XX01,Fosfomicina,500 mg;3 g;250 mg/5 ml;1 g,cnmb
+J01XX08,Linezolid,600 mg;2 mg/ml,cnmb
+J02AA01,Anfotericina B,50 mg,cnmb
+J02AC01,Fluconazol,150 mg;2 mg/ml,cnmb
+J02AC02,Itraconazol,10 mg/ml;100 mg,cnmb
+J02AC03,Voriconazol,200 mg,cnmb
+J02AX04,Caspofungina,50 mg;70 mg,cnmb
+J04AB01,Cicloserina,250 mg,cnmb
+J04AB02,Rifampicina,100 mg/5 ml;300 mg,cnmb
+J04AB30,Capreomicina,1000 mg,cnmb
+J04AC01,Isoniazida,100 mg;300 mg,cnmb
+J04AD03,Etionamida,250 mg;500 mg,cnmb
+J04AK01,Pirazinamida,500 mg,cnmb
+J04AK02,Etambutol,400 mg,cnmb
+J04AK05,Bedaquilina,100 mg,cnmb
+J04AK06,Delamanid,50 mg,cnmb
+J04AK08,Pretomanida,200 mg,cnmb
+J04AM02,Rifampicina + isoniazida,75 mg + 50 mg;300 mg + 150 mg,cnmb
+J04AM03,Etambutol + isoniazida,400 mg + 150 mg,cnmb
+J04AM05,Rifampicina + pirazinamida + isoniazida,75 mg + 150 mg + 50 mg,cnmb
+J04AM06,Rifampicina + pirazinamida + etambutol + isoniazida,150 mg + 400 mg + 275 mg + 75 mg,cnmb
+J04BA01,Clofazimina,100 mg,cnmb
+J04BA02,Dapsona,100 mg,cnmb
+J05AB01,Aciclovir,200 mg/5 ml;200 mg - 800 mg;250 mg;200 mg;400 mg;800 mg,cnmb
+J05AB14,Valganciclovir,450 mg,cnmb
+J05AE03,Ritonavir,100 mg,cnmb
+J05AE10,Darunavir,400 mg - 800 mg,cnmb
+J05AF01,Zidovudina,50 mg/5 ml;100 mg;300 mg;10 mg/ml,cnmb
+J05AF05,Lamivudina,50 mg/5 ml;150 mg,cnmb
+J05AF06,Abacavir,10 mg/ml;20 mg/ml;300 mg,cnmb
+J05AF07,Tenofovir disoproxil fumarato,300 mg,cnmb
+J05AG01,Nevirapina,50 mg/5 ml;200 mg,cnmb
+J05AG03,Efavirenz,30 mg/ml;50 mg - 600 mg,cnmb
+J05AH02,Oseltamivir,75 mg,cnmb
+J05AJ01,Raltegravir,400 mg,cnmb
+J05AJ03,Dolutegravir sódico,50 mg,cnmb
+J05AP01,Ribavirina,200 mg - 600 mg,cnmb
+J05AP08,Sofosbuvir,400 mg,cnmb
+J05AP51,Ledipasvir + sofosbuvir,90 mg + 400 mg,cnmb
+J05AP55,Sofosbuvir + velpatasvir,400 mg + 100 mg,cnmb
+J05AP56,Sofosbuvir+ velpatasvir + voxilaprevir,400 mg + 100 mg + 100 mg,cnmb
+J05AP57,Glecaprevir + pibrentasvir,100 mg + 40 mg,cnmb
+J05AR01,Zidovudina + lamivudina,300 mg + 150 mg,cnmb
+J05AR02,Lamivudina + abacavir,300 mg + 600 mg,cnmb
+J05AR03,Tenofovir disoproxil fumarato + emtricitabina,300 mg + 200 mg,cnmb
+J05AR06,Tenofovir disoproxil fumarato+ emtricitabina + efavirenz,300 mg + 200 mg + 600 mg,cnmb
+J05AR10,Lopinavir + ritonavir,(80 mg + 20 mg)/ml;100 mg + 25 mg;200 mg + 50 mg,cnmb
+J06AA01,Diftérica antitoxina,,cnmb
+J06AA02,Tetánica antitoxina,,cnmb
+J06AA03,Suero antiofídico polivalente,,cnmb
+J06BA01,Inmunoglobulina humana normal para administración extravascular,165 mg/ml - 200 mg/ml,cnmb
+J06BA02,Inmunoglobulina humana normal para administración intravascular,50 mg/ml - 200 mg/ml,cnmb
+J06BB01,Inmunoglobulina anti-D (Rh),125 mcg - 300 mcg (625 UI - 1500 UI),cnmb
+J06BB02,Inmunoglobulina antitetánica,200 UI - 500 UI,cnmb
+J06BB04,Inmunoglobulina antihepatitis B,10 mcg/0.5 ml,cnmb
+J06BB05,Inmunoglobulina antirrábica,150 UI/ml - 1500 UI/ml,cnmb
+L01AA01,Ciclofosfamida,50 mg;500 mg;1000 mg,cnmb
+L01AA02,Clorambucilo,2 mg,cnmb
+L01AA03,Melfalán,2 mg;50 mg,cnmb
+L01AA06,Ifosfamida,1 g,cnmb
+L01AA09,Bendamustina,25 mg;100 mg,cnmb
+L01AX03,Temozolomida,20 mg - 250 mg,cnmb
+L01AX04,Dacarbazina,100 mg;200 mg,cnmb
+L01BA01,Metotrexato,2.5 mg;25 mg/ml;50 mg;500 mg,cnmb
+L01BA04,Pemetrexed,500 mg,cnmb
+L01BB02,Mercaptopurina,50 mg,cnmb
+L01BB03,Tioguanina,40 mg,cnmb
+L01BB05,Fludarabina,50 mg,cnmb
+L01BC01,Citarabina,100 mg - 1000 mg;20 mg/ml - 100 mg/ml,cnmb
+L01BC02,Fluorouracilo,25 mg/ml - 50 mg/ml;5 %,cnmb
+L01BC05,Gemcitabina,200 mg;1000 mg,cnmb
+L01BC06,Capecitabina,500 mg,cnmb
+L01BC07,Azacitidina,100 mg,cnmb
+L01CA01,Vinblastina,10 mg/ml,cnmb
+L01CA02,Vincristina,1 mg/ml,cnmb
+L01CA04,Vinorelbina,10 mg/ml,cnmb
+L01CB01,Etopósido,50 mg;20 mg/ml,cnmb
+L01CD01,Paclitaxel,6 mg/ml;100 mg,cnmb
+L01CD02,Docetaxel,20 mg;80 mg,cnmb
+L01CE02,Irinotecán,20 mg/ml,cnmb
+L01DA01,Dactinomicina,0.5 mg,cnmb
+L01DB01,Doxorrubicina,10 mg;50 mg,cnmb
+L01DB02,Daunorrubicina,20 mg,cnmb
+L01DB03,Epirrubicina,10 mg;50 mg,cnmb
+L01DB06,Idarrubicina,10 mg,cnmb
+L01DB07,Mitoxantrona,2 mg/ml,cnmb
+L01DC01,Bleomicina,15 UI,cnmb
+L01DC03,Mitomicina,20 mg,cnmb
+L01EA01,Imatinib,100 mg - 400 mg,cnmb
+L01EA03,Nilotinib,150 mg;200 mg,cnmb
+L01EA06,Asciminib,20 mg;40 mg,cnmb
+L01EB03,Afatinib,20 mg - 50 mg,cnmb
+L01EB04,Osimertinib,40 mg;80 mg,cnmb
+L01EC01,Vemurafenib,240 mg,cnmb
+L01ED03,Alectinib,150 mg,cnmb
+L01EF02,Ribociclib,200 mg,cnmb
+L01EG02,Everólimus,10 mg,cnmb
+L01EJ01,Ruxolitinib,5 mg - 20 mg,cnmb
+L01EK01,Axitinib,5 mg,cnmb
+L01EL01,Ibrutinib,140 mg,cnmb
+L01EX01,Sunitinib,12.5 mg - 50 mg,cnmb
+L01EX02,Sorafenib,200 mg,cnmb
+L01EX08,Lenvatinib,4 mg;10 mg,cnmb
+L01FA01,Rituximab,10 mg/ml;1400 mg/11.7 ml,cnmb
+L01FD01,Trastuzumab,120 mg/ml;440 mg,cnmb
+L01FD02,Pertuzumab,30 mg/ml,cnmb
+L01FD03,Trastuzumab emtansina,100 mg;160 mg,cnmb
+L01FD04,Trastuzumab deruxtecán,100 mg,cnmb
+L01FE01,Cetuximab,5 mg/ml,cnmb
+L01FF02,Pembrolizumab,25 mg/ml,cnmb
+L01FG01,Bevacizumab,25 mg/ml,cnmb
+L01FX07,Blinatumomab,38.5 mcg,cnmb
+L01XA01,Cisplatino,10 mg;50 mg,cnmb
+L01XA02,Carboplatino,150 mg;450 mg,cnmb
+L01XA03,Oxaliplatino,50 mg;100 mg,cnmb
+L01XB01,Procarbazina,50 mg,cnmb
+L01XF01,Ácido transretinoico (Tretinoína),10 mg,cnmb
+L01XG01,Bortezomib,3.5 mg,cnmb
+L01XK01,Olaparib,50 mg - 150 mg,cnmb
+L01XX02,Asparaginasa,10000 UI,cnmb
+L01XX05,Hidroxicarbamida (hidroxiurea),500 mg,cnmb
+L02AE02,Leuprorelina,3.75 mg - 11.25 mg,cnmb
+L02AE04,Triptorelina,3.75 mg - 22.5 mg,cnmb
+L02BA01,Tamoxifeno,10 mg - 20 mg,cnmb
+L02BA03,Fulvestrant,50 mg/ml,cnmb
+L02BB01,Flutamida,125 mg;250 mg,cnmb
+L02BB03,Bicalutamida,50 mg,cnmb
+L02BB04,Enzalutamida,40 mg,cnmb
+L02BB05,Apalutamida,60 mg,cnmb
+L02BB06,Darolutamida,300 mg,cnmb
+L02BG04,Letrozol,2.5 mg,cnmb
+L02BG06,Exemestano,25 mg,cnmb
+L03AA02,Filgrastim,300 mcg,cnmb
+L03AA13,Pegfilgrastim,10 mg/ml,cnmb
+L03AB05,Interferón alfa 2b,3000000 UI - 30000000 UI,cnmb
+L03AB07,Interferón beta 1a,6000000 UI - 36000000 UI,cnmb
+L03AB08,Interferón beta 1b,8000000 UI,cnmb
+L03AB10,Peginterferón alfa 2b,100 mcg,cnmb
+L03AX03,Vacuna BCG,,cnmb
+L04AA03,Inmunoglobulina antitimocítica (equina),50 mg/ml,cnmb
+L04AA04,Inmunoglobulina antitimocítica (conejo),25 mg,cnmb
+L04AA06,Micofenolato,180 mg - 500 mg,cnmb
+L04AB01,Etanercept,25 mg;50 mg,cnmb
+L04AB02,Infliximab,100 mg,cnmb
+L04AB04,Adalimumab,40 mg,cnmb
+L04AC02,Basiliximab,20 mg,cnmb
+L04AC07,Tocilizumab,20 mg/ml;162 mg/0.9 ml,cnmb
+L04AC10,Secukinumab,75 mg/0.5 ml,cnmb
+L04AC16,Guselkumab,100 mg/ml,cnmb
+L04AD01,Ciclosporina,100 mg/ml;25 mg - 100 mg;50 mg/ml,cnmb
+L04AD02,Tacrólimus,0.5 mg - 5 mg;0.5 mg/ml;1 mg/ml;5 mg/ml,cnmb
+L04AF01,Tofacitinib,5 mg;11 mg,cnmb
+L04AG05,Vedolizumab,300 mg,cnmb
+L04AG08,Ocrelizumab,30 mg/ml,cnmb
+L04AG12,Ofatumumab,20 mg/0.4 ml,cnmb
+L04AH01,Sirólimus,1 mg,cnmb
+L04AH02,Everólimus,0.5 mg;0.75 mg,cnmb
+L04AK01,Leflunomida,20 mg,cnmb
+L04AX01,Azatioprina,50 mg,cnmb
+L04AX02,Talidomida,100 mg,cnmb
+L04AX03,Metotrexato,50 mg/ml,cnmb
+L04AX04,Lenalidomida,2.5 mg - 25 mg,cnmb
+L04AX05,Pirfenidona,200 mg - 801 mg,cnmb
+M01AB05,Diclofenaco,50 mg;25 mg/ml;75 mg;100 mg,cnmb
+M01AB15,Ketorolaco,30 mg/ml;10 mg,cnmb
 M01AC06,Meloxicam,7.5 mg;15 mg,atc
-M01AE01,Ibuprofeno,400 mg;600 mg;200 mg/5 ml,sercop
+M01AE01,Ibuprofeno,200 mg/5 ml;400 mg;4 mg/ml;6 mg/ml;600 mg,cnmb
 M01AE02,Naproxeno,250 mg;500 mg;550 mg,atc
 M01AH01,Celecoxib,200 mg,atc
+M01CC01,Penicilamina,125 mg;250 mg,cnmb
+M03AB01,Suxametonio,20 mg/ml,cnmb
+M03AC01,Pancuronio,2 mg/ml,cnmb
+M03AC09,Bromuro de rocuronio,10 mg/ml,cnmb
+M03AX01,Toxina botulínica,100 U;500 U,cnmb
 M03BX08,Ciclobenzaprina,10 mg,atc
-M04AA01,Alopurinol,100 mg;300 mg,atc
-M04AC01,Colchicina,0.5 mg,sercop
-M05BA04,Ácido alendrónico,70 mg,sercop
-N02AX02,Tramadol,50 mg,sercop
+M03CA01,Dantroleno,20 mg,cnmb
+M04AA01,Alopurinol,100 mg;300 mg,cnmb
+M04AC01,Colchicina,0.5 mg,cnmb
+M05BA04,Ácido alendrónico (alendronato sódico),70 mg,cnmb
+M05BA08,Ácido zoledrónico,4 mg;5 mg,cnmb
+N01AB08,Sevoflurano,100 %,cnmb
+N01AF03,Tiopental sódico,1 g,cnmb
+N01AH01,Fentanilo,0.05 mg/ml;4.2 mg (25 mcg/hora),cnmb
+N01AH06,Remifentanilo,2 mg;5 mg,cnmb
+N01AX10,Propofol,10 mg/ml;20 mg/ml,cnmb
+N01BB01,Bupivacaína (sin epinefrina),0.5 %;0.75 %,cnmb
+N01BB02,Lidocaína,5 %;2 %,cnmb
+N01BB51,Bupivacaína hiperbárica,0.5 %;0.75 %,cnmb
+N01BB52,Lidocaína con epinefrina,2 % + 1:200000;2 % + 1:80000,cnmb
+N02AA01,Morfina,10 mg;30 mg;60 mg;2 mg/ml;20 mg/ml;10 mg/ml,cnmb
+N02AA03,Hidromorfona,2.5 mg;5 mg;2 mg/ml,cnmb
+N02AA05,Oxicodona,5 mg;10 mg;20 mg;40 mg,cnmb
+N02AA59,Codeína,10 mg/5 ml;10 mg;30 mg,cnmb
+N02AE01,Buprenorfina,0.2 mg;0.3 mg/ml;5 mg - 20 mg,cnmb
+N02AX02,Tramadol,100 mg/ml;50 mg;50 mg/ml,cnmb
+N02AX06,Tapentadol,50 mg;100 mg,cnmb
+N02BA01,Ácido acetilsalicílico,500 mg,cnmb
 N02BB02,Metamizol,500 mg,atc
-N02BE01,Paracetamol,500 mg;1 g;160 mg/5 ml;100 mg/ml,sercop
-N03AA02,Fenobarbital,100 mg,atc
-N03AB02,Fenitoína,100 mg,atc
-N03AE01,Clonazepam,0.5 mg;2 mg,atc
-N03AF01,Carbamazepina,200 mg;100 mg/5 ml,sercop
-N03AG01,Ácido valproico,250 mg;500 mg;250 mg/5 ml,sercop
-N03AX09,Lamotrigina,25 mg;50 mg;100 mg,sercop
-N03AX12,Gabapentina,300 mg,sercop
-N03AX14,Levetiracetam,500 mg;1000 mg,sercop
+N02BE01,Paracetamol,120 mg/5 ml;150 mg/5 ml;160 mg/5 ml;500 mg;100 mg/ml;10 mg/ml;100 mg;300 mg;1 g,cnmb
+N03AA02,Fenobarbital,4 mg/ml;100 mg;60 mg/ml,cnmb
+N03AB02,Fenitoína,125 mg/5 ml;100 mg;50 mg/ml,cnmb
+N03AE01,Clonazepam,2.5 mg/ml;0.5 mg - 2 mg;0.5 mg;2 mg,cnmb
+N03AF01,Carbamazepina,100 mg/5 ml;200 mg;400 mg,cnmb
+N03AG01,Ácido valproico (sal sódica),250 mg/5 ml;200 mg/ml;375 mg/ml;250 mg;500 mg;100 mg/ml,cnmb
+N03AX09,Lamotrigina,25 mg - 100 mg;25 mg;50 mg;100 mg,cnmb
+N03AX11,Topiramato,25 mg,cnmb
+N03AX12,Gabapentina,300 mg,cnmb
+N03AX14,Levetiracetam,500 mg/5 ml;500 mg;1000 mg;100 mg/ml,cnmb
 N03AX16,Pregabalina,75 mg;150 mg,atc
-N04AA02,Biperideno,2 mg,sercop
-N04BA02,Levodopa con carbidopa,250 mg + 25 mg,sercop
-N05AD01,Haloperidol,5 mg,sercop
-N05AH04,Quetiapina,25 mg;100 mg;200 mg;300 mg,sercop
-N05AX08,Risperidona,1 mg;2 mg,sercop
-N05BA12,Alprazolam,0.25 mg;0.5 mg,sercop
-N06AA09,Amitriptilina,25 mg,atc
-N06AB03,Fluoxetina,20 mg,atc
-N06AB06,Sertralina,50 mg;100 mg,sercop
+N04AA02,Biperideno,2 mg;4 mg;5 mg/ml,cnmb
+N04BA02,Levodopa + Carbidopa,100 mg + 10 mg;250 mg + 25 mg,cnmb
+N04BC06,Cabergolina,0.5 mg,cnmb
+N04BD01,Selegilina,5 mg,cnmb
+N05AA01,Clorpromazina,25 mg;100 mg;12.5 mg/ml,cnmb
+N05AA02,Levomepromazina,40 mg/ml;25 mg;100 mg;25 mg/ml,cnmb
+N05AD01,Haloperidol,2 mg/ml;5 mg;10 mg;5 mg/ml;50 mg/ml,cnmb
+N05AH04,Quetiapina,25 mg - 300 mg;25 mg;100 mg;200 mg;300 mg,cnmb
+N05AN01,"Litio, carbonato",300 mg,cnmb
+N05AX08,Risperidona,1 mg/ml;1 mg;2 mg;25 mg;37.5 mg,cnmb
+N05AX13,Paliperidona,50 mg/0.5 ml,cnmb
+N05BA01,Diazepam,0.4 mg/ml;5 mg;10 mg;5 mg/ml,cnmb
+N05BA06,Lorazepam,1 mg;2 mg;2 mg/ml;4 mg/ml,cnmb
+N05BA09,Clobazam,10 mg,cnmb
+N05BA12,Alprazolam,0.25 mg;0.5 mg,cnmb
+N05CC01,Hidrato de cloral,100 mg/ml,cnmb
+N05CD08,Midazolam,10 mg/ml;1 mg/ml;5 mg/ml,cnmb
+N05CM18,Dexmedetomidina,100 mcg/ml,cnmb
+N06AA09,Amitriptilina,10 mg;25 mg,cnmb
+N06AB03,Fluoxetina,20 mg,cnmb
+N06AB06,Sertralina,50 mg;100 mg,cnmb
 N06AB10,Escitalopram,10 mg;20 mg,atc
-P01AB01,Metronidazol,500 mg;250 mg/5 ml,atc
-P01AB02,Tinidazol,500 mg;1000 mg,sercop
-P01BA02,Hidroxicloroquina,200 mg,sercop
-P02CA03,Albendazol,400 mg;200 mg,sercop
-P02CF01,Ivermectina,6 mg,atc
-R01AD09,Mometasona nasal,50 mcg,sercop
-R03AC02,Salbutamol,100 mcg;5 mg/ml,sercop
-R03AK06,Salmeterol con fluticasona,25 mcg + 125 mcg;25 mcg + 250 mcg,atc
-R03BA01,Beclometasona,50 mcg;250 mcg,sercop
+N06BC01,Cafeína,100 mg;200 mg;20 mg/ml,cnmb
+N07AA01,Neostigmina,0.5 mg/ml,cnmb
+N07AA02,Piridostigmina,60 mg,cnmb
+N07BB01,Disulfiram,500 mg,cnmb
+N07BC02,Metadona,10 mg;5 mg/ml,cnmb
+P01AB01,Metronidazol,125 mg/5 ml;250 mg/5 ml;250 mg;500 mg,cnmb
+P01AB02,Tinidazol,1000 mg;150 mg;500 mg,cnmb
+P01BA01,Cloroquina,250 mg;40 mg/ml,cnmb
+P01BA02,Hidroxicloroquina,200 mg;400 mg,cnmb
+P01BA03,Primaquina,7.5 mg;15 mg,cnmb
+P01BC01,Quinina,300 mg;300 mg/ml,cnmb
+P01BD01,Pirimetamina,25 mg,cnmb
+P01BE03,Artesunato,60 mg,cnmb
+P01BF01,Arteméter + Lumefantrina,20 mg + 120 mg,cnmb
+P01CA02,Benznidazol,50 mg;100 mg,cnmb
+P01CB01,Antimoniato de meglumina,300 mg/ml,cnmb
+P01CX04,Miltefosina,10 mg;50 mg,cnmb
+P02BA01,Praziquantel,600 mg,cnmb
+P02CA03,Albendazol,20 mg/ml;400 mg;200 mg,cnmb
+P02CF01,Ivermectina,6 mg/ml;6 mg,cnmb
+P03AC04,Permetrina,1 %,cnmb
+R01AD09,Mometasona,50 mcg,cnmb
+R03AA01,Epinefrina (adrenalina) racémica,22.5 mg/ml (2.25 %),cnmb
+R03AC02,Salbutamol,0.1 mg/dosis;5 mg/ml;100 mcg,cnmb
+R03AC18,Indacaterol,150 mcg;300 mcg,cnmb
+R03AK06,Salmeterol + fluticasona,25 mcg + (50 mcg - 250 mcg);50 mcg + 250 mcg;25 mcg + 125 mcg;25 mcg + 250 mcg,cnmb
+R03BA01,Beclometasona,50 mcg/dosis;250 mcg/ dosis;50 mcg;250 mcg,cnmb
 R03BA02,Budesonida,200 mcg,atc
-R03BA05,Fluticasona,125 mcg;250 mcg,sercop
-R03BB01,Bromuro de ipratropio,20 mcg,sercop
-R03BB04,Tiotropio,18 mcg,sercop
+R03BA05,Fluticasona,125 mcg;250 mcg,cnmb
+R03BB01,Bromuro de ipratropio,0.02 mg/dosis;0.25 mg/ml;20 mcg,cnmb
+R03BB04,Bromuro de tiotropio,18 mcg,cnmb
+R03DA05,Aminofilina,25 mg/ml,cnmb
 R03DC03,Montelukast,4 mg;5 mg;10 mg,atc
-R05CB01,Acetilcisteína,200 mg;600 mg,atc
+R05CB01,Acetilcisteína,100 mg/ml;200 mg;600 mg,cnmb
 R05CB06,Ambroxol,30 mg;15 mg/5 ml,atc
+R05CB13,Dornasa alfa (desoxirribonucleasa),2.5 mg/2.5 ml (2500 UI),cnmb
+R06AA02,Difenhidramina,12.5 mg/5 ml;50 mg;50 mg/ml,cnmb
+R06AA11,Dimenhidrinato,50 mg,cnmb
 R06AE07,Cetirizina,10 mg;5 mg/5 ml,atc
-R06AX13,Loratadina,10 mg;5 mg/5 ml,sercop
+R06AX13,Loratadina,5 mg/5 ml;10 mg,cnmb
 R06AX27,Desloratadina,5 mg;2.5 mg/5 ml,atc
-S01AA12,Tobramicina oftálmica,0.3 %,sercop
-S01AE03,Ciprofloxacina oftálmica,0.3 %,sercop
-S01CA01,Dexametasona con tobramicina oftálmica,0.1 % + 0.3 %,sercop
-S01EE01,Latanoprost,0.005 %,sercop
-S01GX09,Olopatadina,0.2 %,sercop
+R07AA02,Fosfolípidos naturales (surfactante pulmonar),25 mg/ml;27 mg/ml,cnmb
+S01AA01,Cloranfenicol,0.25 %;0.5 %;1 %,cnmb
+S01AA12,Tobramicina (para los ojos),0.3 %,cnmb
+S01AA17,Eritromicina (para los ojos),0.5 %,cnmb
+S01AD03,Aciclovir (para los ojos),3 %,cnmb
+S01AE03,Ciprofloxacina (para los ojos),0.3 %,cnmb
+S01BA01,Dexametasona (para los ojos),1 mg/ml,cnmb
+S01BA04,Prednisolona (para los ojos),0.12 %;1 %,cnmb
+S01BA07,Fluorometolona,0.1 %,cnmb
+S01BC03,Diclofenaco (para los ojos),0.1 %,cnmb
+S01CA01,Dexametasona + tobramicina,0.1 % + 0.3 %,cnmb
+S01EC01,Acetazolamida,250 mg,cnmb
+S01ED01,Timolol,0.25 %;0.5 %,cnmb
+S01EE01,Latanoprost,0.005 %,cnmb
+S01FA01,Atropina (para los ojos),0.5 %;1 %,cnmb
+S01FA06,Tropicamida,1 %,cnmb
+S01GX09,Olopatadina,0.1 %;0.2 %,cnmb
+S01HA,Anestésico local oftálmico,,cnmb
+S01LA05,Aflibercept,40 mg/ml,cnmb
+S01XA20,Lágrimas artificiales y otros preparados inertes,,cnmb
+V03AB04,Pralidoxima,50 mg/ml,cnmb
+V03AB09,Dimercaprol,100 mg/ml,cnmb
+V03AB14,Protamina,,cnmb
+V03AB15,Naloxona,0.4 mg/ml,cnmb
+V03AB23,Acetilcisteína,100 mg/ml,cnmb
+V03AB25,Flumazenil,0.1 mg/ml,cnmb
+V03AB33,Hidroxocobalamina (Vitamina B12),1 mg/ml,cnmb
+V03AB34,Fomepizol,1 g/ml,cnmb
+V03AB35,Sugammadex,100 mg/ml,cnmb
+V03AC03,Deferasirox,125 mg - 500 mg,cnmb
+V03AF01,Mesna,100 mg/ml,cnmb
+V03AF02,Dexrazoxano,500 mg,cnmb
+V03AF03,Folinato cálcico (leucovorina),15 mg;10 mg/ml;50 mg,cnmb
+V03AF05,Amifostina,500 mg,cnmb
+V06DB,Fórmulas para nutrición enteral,,cnmb
+V07AB,Agua para inyección,5 ml - 250 ml;3000 ml,cnmb

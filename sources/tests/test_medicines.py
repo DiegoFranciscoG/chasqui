@@ -15,6 +15,7 @@ def medicines(document: Path) -> dict[str, Medicine]:
 def test_reads_each_medicine_once_and_skips_groups(medicines):
     assert len(medicines) == 18
     assert "A02" not in medicines
+    assert "J07BD52" not in medicines, "las vacunas tienen su propia lista"
 
 
 def test_strengths_are_joined_with_the_oral_ones_first(medicines):
@@ -63,7 +64,7 @@ def test_a_strength_with_a_broken_unit_is_left_out(medicines):
 
 def test_the_name_leaves_out_the_recipe_and_keeps_its_own_hyphens(medicines):
     assert medicines["A11DB"].name == "Complejo B"
-    assert medicines["J07BD52"].name == "Vacuna triple viral (parotiditis-sarampión-rubéola)"
+    assert medicines["J06AA09"].name == "Suero de prueba (parotiditis-sarampión-rubéola)"
 
 
 def test_finds_the_current_document_in_the_official_page():

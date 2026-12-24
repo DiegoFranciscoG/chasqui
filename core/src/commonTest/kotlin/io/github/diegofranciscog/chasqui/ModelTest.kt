@@ -53,7 +53,7 @@ class ModelTest {
         assertTrue(Catalog.medicines.all { Regex("[A-Z]\\d{2}[A-Z]{2}(\\d{2})?").matches(it.atc) })
         assertTrue(Catalog.medicines.none { it.atc.endsWith("00") }, "código inventado")
         assertTrue(Catalog.conditions.all { Regex("[A-Z]\\d{2}(\\.\\d)?").matches(it.code.orEmpty()) })
-        assertEquals("Ácido valproico", Catalog.searchMedicines("ACIDO VALP").first().name)
+        assertEquals("N03AG01", Catalog.searchMedicines("ACIDO VALP").first().atc)
         assertEquals("I10", Catalog.searchConditions("hipertension").first().code)
         assertTrue(Catalog.searchMedicines("  ").isEmpty())
         assertEquals("Losartán", Catalog.nameOf(CodeSystem.ATC, "C09CA01"))

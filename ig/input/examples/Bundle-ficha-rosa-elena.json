@@ -107,7 +107,7 @@
                         },
                         "text": {
                             "status": "generated",
-                            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Losartán, 50 mg, 1 tableta cada mañana</p><p>Metformina, 850 mg, 1 tableta con el desayuno y la merienda</p><p>Atorvastatina, 20 mg, 1 tableta en la noche</p><p>Levotiroxina, 75 mcg, 1 tableta en ayunas</p></div>"
+                            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Losartán, 50 mg, 1 tableta cada mañana</p><p>Metformina, 850 mg, 1 tableta con el desayuno y la merienda</p><p>Atorvastatina, 20 mg, 1 tableta en la noche</p><p>Levotiroxina sódica, 75 mcg, 1 tableta en ayunas</p></div>"
                         },
                         "entry": [
                             {
@@ -515,7 +515,7 @@
                             "code": "H03AA01"
                         }
                     ],
-                    "text": "Levotiroxina"
+                    "text": "Levotiroxina sódica"
                 },
                 "subject": {
                     "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"

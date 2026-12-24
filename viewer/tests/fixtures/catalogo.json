@@ -8,7 +8,7 @@
     },
     "readOn": "2026-12-24",
     "items": [
-      { "atc": "A04AD12", "name": "Aprepitant", "strengths": ["80 mg", "125 mg"] },
+      { "atc": "N06AX12", "name": "Bupropion", "strengths": ["150 mg", "300 mg"] },
       { "atc": "A10BA02", "name": "Metformina", "strengths": ["500 mg", "850 mg"] },
       { "atc": "C09CA01", "name": "Losartán", "strengths": ["100 mg", "50 mg"] }
     ]

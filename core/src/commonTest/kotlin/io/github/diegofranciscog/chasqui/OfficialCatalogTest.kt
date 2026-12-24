@@ -22,12 +22,12 @@ class OfficialCatalogTest {
             "readOn": "2026-12-24",
             "items": [
               {"atc": "C09CA01", "name": "Losartán", "strengths": ["50 mg", "100 mg"]},
-              {"atc": "A04AD12", "name": "Aprepitant", "strengths": ["80 mg", "125 mg"]},
+              {"atc": "N06AX12", "name": "Bupropion", "strengths": ["150 mg", "300 mg"]},
               {"atc": "A07CA", "name": "Sales de rehidratación oral"},
-              {"atc": "G02CB03", "name": "Cabergolina", "strengths": ["0.5 mg"]},
-              {"atc": "N04BC06", "name": "Cabergolina", "strengths": ["0.5 mg"]},
-              {"atc": "G03AC03", "name": "Levonorgestrel", "strengths": ["0.03 mg", "52 mg"]},
-              {"atc": "G03AD01", "name": "Levonorgestrel", "strengths": ["1.5 mg"]}
+              {"atc": "G02CB01", "name": "Bromocriptina", "strengths": ["2.5 mg"]},
+              {"atc": "N04BC01", "name": "Bromocriptina", "strengths": ["2.5 mg"]},
+              {"atc": "C02DC01", "name": "Minoxidil", "strengths": ["5 mg", "10 mg"]},
+              {"atc": "D11AX01", "name": "Minoxidil", "strengths": ["5 %"]}
             ]
           },
           "safetyReports": {
@@ -54,12 +54,12 @@ class OfficialCatalogTest {
 
     @Test
     fun aNewMedicineCanBeFoundAfterInstallingTheOfficialList() {
-        assertTrue(Catalog.searchMedicines("aprepitant").isEmpty())
+        assertTrue(Catalog.searchMedicines("bupropion").isEmpty())
 
         Catalog.install(OfficialCatalog.parse(published))
 
-        assertEquals(listOf("80 mg", "125 mg"), Catalog.searchMedicines("aprepitant").single().strengths)
-        assertEquals("Aprepitant", Catalog.nameOf(CodeSystem.ATC, "A04AD12"))
+        assertEquals(listOf("150 mg", "300 mg"), Catalog.searchMedicines("bupropion").single().strengths)
+        assertEquals("Bupropion", Catalog.nameOf(CodeSystem.ATC, "N06AX12"))
         assertEquals("Sales de rehidratación oral", Catalog.nameOf(CodeSystem.ATC, "A07CA"))
     }
 
@@ -79,12 +79,18 @@ class OfficialCatalogTest {
     }
 
     @Test
+    fun aVaccineKeepsTheNamePeopleKnow() {
+        Catalog.vaccines.forEach { assertEquals(it.text, Catalog.nameOf(CodeSystem.ATC, it.code.orEmpty())) }
+        assertTrue(Catalog.medicines.none { it.atc.startsWith("J07") }, "las vacunas tienen su propia lista")
+    }
+
+    @Test
     fun medicinesWithTheSameNameAreToldApartByTheirPresentation() {
         Catalog.install(OfficialCatalog.parse(published))
-        val found = Catalog.searchMedicines("levonorgestrel").filter { it.name == "Levonorgestrel" }
-        assertEquals(setOf<String?>("0.03 mg, 52 mg", "1.5 mg"), found.map { Catalog.presentationOf(it.toConcept()) }.toSet())
-        assertEquals(1, Catalog.searchMedicines("cabergolina").size, "la misma, con la misma presentación")
-        assertEquals(null, Catalog.presentationOf(Catalog.searchMedicines("aprepitant").single().toConcept()))
+        val found = Catalog.searchMedicines("minoxidil")
+        assertEquals(setOf<String?>("5 mg, 10 mg", "5 %"), found.map { Catalog.presentationOf(it.toConcept()) }.toSet())
+        assertEquals(1, Catalog.searchMedicines("bromocriptina").size, "la misma, con la misma presentación")
+        assertEquals(null, Catalog.presentationOf(Catalog.searchMedicines("bupropion").single().toConcept()))
         assertEquals(null, Catalog.presentationOf(Concept("escrita a mano")))
     }
 
@@ -142,7 +148,7 @@ class OfficialCatalogTest {
             published.replace("https://www.controlsanitario.gob.ec/118.pdf", "javascript:alert(1)"),
             published.replace("https://www.controlsanitario.gob.ec/118.pdf", "https://www.controlsanitario.gob.ec@ejemplo.com/118.pdf"),
             published.replace("\"2025-07\"", "\"ayer\""),
-            published.replace("Aprepitant", "x".repeat(201)),
+            published.replace("Bupropion", "x".repeat(201)),
         ).forEach { text -> assertFailsWith<CatalogFormatException>(text.take(40)) { OfficialCatalog.parse(text) } }
     }
 }
