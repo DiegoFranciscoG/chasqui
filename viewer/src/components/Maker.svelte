@@ -225,6 +225,10 @@ function savePicture() {
     <button class="button primary" disabled={!made} onclick={() => made && onRead(made.code)}>Ver lo que lee el médico</button>
     <button class="button" disabled={!made} onclick={savePicture}>Guardar el código</button>
     <button class="button" onclick={onClose}>Borrar y salir</button>
+    <p class="notice">
+      chasqui es un proyecto independiente. No reemplaza tu historia clínica y nadie externo ha revisado su seguridad. Lleva lo grave
+      también en papel.
+    </p>
   </aside>
 </main>
 
@@ -303,6 +307,10 @@ function savePicture() {
   }
   aside :focus-visible {
     outline-color: #ffffff;
+  }
+  .notice {
+    margin-top: 0.6rem;
+    font-size: 0.98rem;
   }
   .code {
     display: grid;

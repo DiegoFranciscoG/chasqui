@@ -5,8 +5,21 @@ No abras un issue público. Escríbeme por GitHub (perfil DiegoFranciscoG) con l
 reproducir el problema. Respondo en un máximo de 7 días.
 
 ## Datos de salud
-chasqui es un proyecto de portafolio y **solo debe usarse con pacientes ficticios**. No está
-registrado como dispositivo médico ni ha pasado una auditoría externa.
+Puedes escribir tu propia ficha: se queda en tu teléfono o en la memoria de tu navegador, y sale solo
+cuando tú muestras el código. Antes de hacerlo, ten en cuenta que chasqui:
+
+- no es un dispositivo médico ni reemplaza tu historia clínica;
+- no ha pasado una auditoría externa de seguridad;
+- no debe ser lo único que lleves en una emergencia: anota lo grave también en papel.
+
+**El servidor de enlaces solo debe usarse con personas ficticias.** Quien lo publique para otras personas
+trata datos de salud y responde por ellos ante la Ley Orgánica de Protección de Datos Personales.
+
+### Qué falta para recomendarlo a cualquiera
+- Una revisión externa de la app, la página y el servidor.
+- Que un médico revise los avisos y los textos.
+- Probar la app en teléfonos reales de distintas marcas.
+- Para el servidor: política de privacidad, consentimiento expreso y alguien responsable de los datos.
 
 ## Modelo de amenazas
 

@@ -14,7 +14,7 @@ Tu resumen médico en el teléfono, listo para que cualquier médico lo lea con 
 **Demo:** [diegofranciscog.github.io/chasqui](https://diegofranciscog.github.io/chasqui/). No necesita cuenta. Toca "Escribir mi ficha", anota una alergia y una medicina, y guarda tu código. Otro teléfono con la misma página abierta lo lee. Lo que escribes no sale de tu navegador.
 **Guía FHIR:** [diegofranciscog.github.io/chasqui/fhir](https://diegofranciscog.github.io/chasqui/fhir/)
 
-> Proyecto de portafolio. Úsalo solo con pacientes ficticios: no es un dispositivo médico ni ha pasado una auditoría externa.
+> Lo que escribes se queda en tu teléfono o en tu navegador. chasqui es un proyecto de portafolio: no es un dispositivo médico, no reemplaza tu historia clínica y nadie externo ha revisado su seguridad. El servidor de enlaces es solo para pruebas con personas ficticias.
 
 ![Portada de la página para médicos: cinco cuerdas de lana con nudos sobre fondo amarillo y el titular "Lee los nudos"](docs/img/web-portada.webp)
 
