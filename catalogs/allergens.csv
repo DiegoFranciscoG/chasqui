@@ -1,0 +1,32 @@
+system,code,name,atc_groups
+atc,J01C,Penicilinas,J01C
+atc,J01D,Cefalosporinas y otros betalactámicos,J01D
+atc,J01E,Sulfas (sulfonamidas antibióticas),J01E
+atc,J01FA,Macrólidos,J01FA
+atc,J01M,Quinolonas,J01M;S01AE
+atc,J01A,Tetraciclinas,J01A
+atc,M01A,Antiinflamatorios (AINE),M01A;B01AC06;N02BA
+atc,B01AC06,Ácido acetilsalicílico,B01AC06;N02BA;M01A
+atc,N02BB,Metamizol y otras pirazolonas,N02BB
+atc,N02BE01,Paracetamol,N02BE
+atc,N02A,Opioides,N02A
+atc,C09A,Inhibidores de la ECA,C09A;C09B
+atc,C10AA,Estatinas,C10AA;C10B
+atc,N03A,Anticonvulsivantes,N03A
+atc,N01B,Anestésicos locales,N01B
+atc,V08,Medios de contraste,V08
+atc,A10A,Insulinas,A10A
+local,latex,Látex,
+local,mani,Maní,
+local,frutos-secos,Frutos secos,
+local,mariscos,Mariscos,
+local,pescado,Pescado,
+local,huevo,Huevo,
+local,leche,Leche de vaca,
+local,soya,Soya,
+local,trigo,Trigo o gluten,
+local,abejas,Picadura de abeja o avispa,
+local,acaros,Ácaros del polvo,
+local,polen,Polen,
+local,pelo-animal,Pelo de animales,
+local,yodo,Yodo en la piel,

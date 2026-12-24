@@ -1,0 +1,18 @@
+loinc,name,unit
+4548-4,Hemoglobina glicosilada (HbA1c),%
+2345-7,Glucosa,mg/dL
+2160-0,Creatinina,mg/dL
+718-7,Hemoglobina,g/dL
+2093-3,Colesterol total,mg/dL
+13457-7,Colesterol LDL calculado,mg/dL
+2085-9,Colesterol HDL,mg/dL
+2571-8,Triglicéridos,mg/dL
+3016-3,TSH,mU/L
+33914-3,Filtrado glomerular estimado,mL/min/{1.73_m2}
+6301-6,INR,{INR}
+777-3,Plaquetas,10*3/uL
+8480-6,Presión sistólica,mm[Hg]
+8462-4,Presión diastólica,mm[Hg]
+29463-7,Peso,kg
+8302-2,Talla,cm
+882-1,Grupo sanguíneo ABO y Rh,

@@ -1,0 +1,69 @@
+icd10,name
+A15,Tuberculosis respiratoria
+A97.0,Dengue sin signos de alarma
+B20,Enfermedad por virus de la inmunodeficiencia humana
+B18.1,Hepatitis B crónica
+C50,Tumor maligno de la mama
+C53,Tumor maligno del cuello del útero
+C61,Tumor maligno de la próstata
+C16,Tumor maligno del estómago
+C73,Tumor maligno de la glándula tiroides
+D50,Anemia por deficiencia de hierro
+D57,Trastornos falciformes
+D66,Deficiencia hereditaria del factor VIII
+E03.9,Hipotiroidismo
+E05.9,Tirotoxicosis
+E10,Diabetes mellitus tipo 1
+E11,Diabetes mellitus tipo 2
+E66,Obesidad
+E78.0,Hipercolesterolemia pura
+E78.5,Hiperlipidemia
+E79.0,Hiperuricemia
+F20,Esquizofrenia
+F31,Trastorno afectivo bipolar
+F32,Episodio depresivo
+F41,Trastorno de ansiedad
+F84.0,Autismo en la niñez
+G20,Enfermedad de Parkinson
+G30,Enfermedad de Alzheimer
+G35,Esclerosis múltiple
+G40,Epilepsia
+G43,Migraña
+H40,Glaucoma
+I05,Enfermedades reumáticas de la válvula mitral
+I10,Hipertensión esencial
+I20,Angina de pecho
+I25,Enfermedad isquémica crónica del corazón
+I48,Fibrilación y aleteo auricular
+I50,Insuficiencia cardíaca
+I63,Infarto cerebral
+I64,Accidente vascular encefálico agudo
+I83,Várices de los miembros inferiores
+J30,Rinitis alérgica
+J44,Enfermedad pulmonar obstructiva crónica
+J45,Asma
+K21,Enfermedad del reflujo gastroesofágico
+K29,Gastritis y duodenitis
+K50,Enfermedad de Crohn
+K51,Colitis ulcerativa
+K58,Síndrome del colon irritable
+K74,Fibrosis y cirrosis del hígado
+K80,Colelitiasis
+L20,Dermatitis atópica
+L40,Psoriasis
+M06,Artritis reumatoide
+M10,Gota
+M17,Artrosis de la rodilla
+M32,Lupus eritematoso sistémico
+M54.5,Lumbago
+M79.7,Fibromialgia
+M81,Osteoporosis sin fractura patológica
+N18,Enfermedad renal crónica
+N20,Cálculo del riñón y del uréter
+N40,Hiperplasia de la próstata
+N80,Endometriosis
+O24,Diabetes mellitus en el embarazo
+Q90,Síndrome de Down
+Z94.0,Trasplante de riñón
+Z95.0,Presencia de marcapaso cardíaco
+Z95.2,Presencia de válvula cardíaca protésica

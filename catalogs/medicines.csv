@@ -1,0 +1,159 @@
+atc,name,strengths,source
+A02AF01,Magaldrato con simeticona,,sercop
+A02BA02,Ranitidina,150 mg;300 mg,atc
+A02BC01,Omeprazol,20 mg,sercop
+A02BC02,Pantoprazol,20 mg;40 mg,atc
+A02BC05,Esomeprazol,20 mg;40 mg,atc
+A03BB01,Butilescopolamina,10 mg,sercop
+A03FA01,Metoclopramida,10 mg,atc
+A03FA03,Domperidona,10 mg,atc
+A04AA01,Ondansetrón,4 mg;8 mg,sercop
+A06AD11,Lactulosa,65 %,atc
+A07CA00,Sales de rehidratación oral,,sercop
+A07DA03,Loperamida,2 mg,atc
+A07EC02,Mesalazina,500 mg,sercop
+A10AB01,Insulina humana regular,100 UI/ml,atc
+A10AC01,Insulina humana NPH,100 UI/ml,atc
+A10AE04,Insulina glargina,100 UI/ml,sercop
+A10BA02,Metformina,500 mg;750 mg;850 mg;1000 mg,sercop
+A10BB01,Glibenclamida,5 mg,atc
+A10BK03,Empagliflozina,10 mg;25 mg,atc
+A11CC04,Calcitriol,0.5 mcg,sercop
+A11CC05,Colecalciferol,1000 UI;2000 UI,atc
+A11DB00,Complejo B,,sercop
+A11GA01,Ácido ascórbico,500 mg;1 g,atc
+A12CB01,Sulfato de zinc,2 mg/ml;5 mg/ml,sercop
+B01AA03,Warfarina,5 mg,atc
+B01AC04,Clopidogrel,75 mg;300 mg,sercop
+B01AC06,Ácido acetilsalicílico,81 mg;100 mg,sercop
+B01AC24,Ticagrelor,90 mg,sercop
+B01AF01,Rivaroxabán,2.5 mg;10 mg;15 mg;20 mg,sercop
+B02AA02,Ácido tranexámico,500 mg,sercop
+B03AA07,Sulfato ferroso,50 mg;100 mg,sercop
+B03AD00,Hierro con ácido fólico,60 mg + 400 mcg,sercop
+B03BB01,Ácido fólico,1 mg;5 mg,sercop
+C01AA05,Digoxina,0.25 mg,sercop
+C01BD01,Amiodarona,200 mg,sercop
+C01DA14,Mononitrato de isosorbida,20 mg,sercop
+C02AB01,Metildopa,500 mg,sercop
+C03AA03,Hidroclorotiazida,12.5 mg;25 mg,atc
+C03BA04,Clortalidona,25 mg;50 mg,sercop
+C03CA01,Furosemida,40 mg,atc
+C03DA01,Espironolactona,25 mg;100 mg,sercop
+C07AA05,Propranolol,40 mg,atc
+C07AB02,Metoprolol,50 mg;100 mg,atc
+C07AB03,Atenolol,50 mg;100 mg,sercop
+C07AB07,Bisoprolol,2.5 mg;5 mg;10 mg,atc
+C07AG02,Carvedilol,6.25 mg;12.5 mg;25 mg,sercop
+C08CA01,Amlodipina,5 mg;10 mg,sercop
+C08CA05,Nifedipina,10 mg;30 mg,atc
+C08DB01,Diltiazem,60 mg;120 mg,sercop
+C09AA01,Captopril,25 mg;50 mg,atc
+C09AA02,Enalapril,5 mg;10 mg;20 mg,sercop
+C09CA01,Losartán,50 mg;100 mg,sercop
+C09CA03,Valsartán,80 mg;160 mg,atc
+C09CA07,Telmisartán,40 mg;80 mg,atc
+C10AA01,Simvastatina,20 mg;40 mg,sercop
+C10AA05,Atorvastatina,10 mg;20 mg;40 mg;80 mg,sercop
+C10AA07,Rosuvastatina,10 mg;20 mg,atc
+C10AB04,Gemfibrozilo,600 mg,atc
+D01AC01,Clotrimazol crema,1 %,sercop
+D01BA02,Terbinafina,1 %;250 mg,sercop
+D06AX01,Ácido fusídico,2 %,sercop
+D06BA01,Sulfadiazina de plata,1 %,sercop
+D07AA02,Hidrocortisona crema,1 %,sercop
+D07AC01,Betametasona crema,0.1 %,sercop
+D10AD03,Adapaleno,0.1 %,sercop
+D10AE01,Peróxido de benzoilo,5 %;10 %,sercop
+D10AF01,Clindamicina tópica,1 %,sercop
+G01AF02,Clotrimazol vaginal,500 mg,sercop
+G02CB03,Cabergolina,0.5 mg,sercop
+G03AA07,Levonorgestrel con etinilestradiol,150 mcg + 30 mcg,atc
+G03AC08,Etonogestrel implante,68 mg,atc
+G03AD01,Levonorgestrel,1.5 mg,sercop
+G04BE03,Sildenafilo,50 mg,sercop
+G04CA02,Tamsulosina,0.4 mg,sercop
+H02AB02,Dexametasona,4 mg;8 mg,sercop
+H02AB07,Prednisona,5 mg;20 mg,sercop
+H03AA01,Levotiroxina,50 mcg;75 mcg;100 mcg;125 mcg;150 mcg,sercop
+J01AA02,Doxiciclina,100 mg,sercop
+J01CA04,Amoxicilina,500 mg;250 mg/5 ml,sercop
+J01CE02,Fenoximetilpenicilina,500 mg,atc
+J01CE08,Penicilina G benzatínica,1200000 UI;2400000 UI,atc
+J01CF01,Dicloxacilina,500 mg;250 mg/5 ml,sercop
+J01CR02,Amoxicilina con ácido clavulánico,500 mg + 125 mg;875 mg + 125 mg;250 mg + 62.5 mg/5 ml,sercop
+J01DB01,Cefalexina,500 mg;250 mg/5 ml,atc
+J01DC02,Cefuroxima,500 mg;250 mg/5 ml;125 mg/5 ml,sercop
+J01DD04,Ceftriaxona,1 g,atc
+J01EE01,Cotrimoxazol,400 mg + 80 mg;800 mg + 160 mg,sercop
+J01FA09,Claritromicina,500 mg,sercop
+J01FA10,Azitromicina,500 mg;200 mg/5 ml,sercop
+J01FF01,Clindamicina,300 mg,sercop
+J01MA02,Ciprofloxacina,500 mg,sercop
+J01MA12,Levofloxacina,500 mg;750 mg,sercop
+J01XE01,Nitrofurantoína,100 mg;25 mg/5 ml,sercop
+J01XX01,Fosfomicina,3 g,atc
+J01XX08,Linezolid,600 mg,sercop
+J02AC01,Fluconazol,150 mg,sercop
+J05AB01,Aciclovir,200 mg;400 mg;800 mg,sercop
+J05AH02,Oseltamivir,75 mg,sercop
+J05AR10,Lopinavir con ritonavir,200 mg + 50 mg,sercop
+L01BA01,Metotrexato,2.5 mg,sercop
+L04AA13,Leflunomida,20 mg,sercop
+L04AX01,Azatioprina,50 mg,sercop
+M01AB05,Diclofenaco,50 mg;75 mg;100 mg,atc
+M01AB15,Ketorolaco,10 mg,atc
+M01AC06,Meloxicam,7.5 mg;15 mg,atc
+M01AE01,Ibuprofeno,400 mg;600 mg;200 mg/5 ml,sercop
+M01AE02,Naproxeno,250 mg;500 mg;550 mg,atc
+M01AH01,Celecoxib,200 mg,atc
+M03BX08,Ciclobenzaprina,10 mg,atc
+M04AA01,Alopurinol,100 mg;300 mg,atc
+M04AC01,Colchicina,0.5 mg,sercop
+M05BA04,Ácido alendrónico,70 mg,sercop
+N02AX02,Tramadol,50 mg,sercop
+N02BB02,Metamizol,500 mg,atc
+N02BE01,Paracetamol,500 mg;1 g;160 mg/5 ml;100 mg/ml,sercop
+N03AA02,Fenobarbital,100 mg,atc
+N03AB02,Fenitoína,100 mg,atc
+N03AE01,Clonazepam,0.5 mg;2 mg,atc
+N03AF01,Carbamazepina,200 mg;100 mg/5 ml,sercop
+N03AG01,Ácido valproico,250 mg;500 mg;250 mg/5 ml,sercop
+N03AX09,Lamotrigina,25 mg;50 mg;100 mg,sercop
+N03AX12,Gabapentina,300 mg,sercop
+N03AX14,Levetiracetam,500 mg;1000 mg,sercop
+N03AX16,Pregabalina,75 mg;150 mg,atc
+N04AA02,Biperideno,2 mg,sercop
+N04BA02,Levodopa con carbidopa,250 mg + 25 mg,sercop
+N05AD01,Haloperidol,5 mg,sercop
+N05AH04,Quetiapina,25 mg;100 mg;200 mg;300 mg,sercop
+N05AX08,Risperidona,1 mg;2 mg,sercop
+N05BA12,Alprazolam,0.25 mg;0.5 mg,sercop
+N06AA09,Amitriptilina,25 mg,atc
+N06AB03,Fluoxetina,20 mg,atc
+N06AB06,Sertralina,50 mg;100 mg,sercop
+N06AB10,Escitalopram,10 mg;20 mg,atc
+P01AB01,Metronidazol,500 mg;250 mg/5 ml,atc
+P01AB02,Tinidazol,500 mg;1000 mg,sercop
+P01BA02,Hidroxicloroquina,200 mg,sercop
+P02CA03,Albendazol,400 mg;200 mg,sercop
+P02CF01,Ivermectina,6 mg,atc
+R01AD09,Mometasona nasal,50 mcg,sercop
+R03AC02,Salbutamol,100 mcg;5 mg/ml,sercop
+R03AK06,Salmeterol con fluticasona,25 mcg + 125 mcg;25 mcg + 250 mcg,atc
+R03BA01,Beclometasona,50 mcg;250 mcg,sercop
+R03BA02,Budesonida,200 mcg,atc
+R03BA05,Fluticasona,125 mcg;250 mcg,sercop
+R03BB01,Bromuro de ipratropio,20 mcg,sercop
+R03BB04,Tiotropio,18 mcg,sercop
+R03DC03,Montelukast,4 mg;5 mg;10 mg,atc
+R05CB01,Acetilcisteína,200 mg;600 mg,atc
+R05CB06,Ambroxol,30 mg;15 mg/5 ml,atc
+R06AE07,Cetirizina,10 mg;5 mg/5 ml,atc
+R06AX13,Loratadina,10 mg;5 mg/5 ml,sercop
+R06AX27,Desloratadina,5 mg;2.5 mg/5 ml,atc
+S01AA12,Tobramicina oftálmica,0.3 %,sercop
+S01AE03,Ciprofloxacina oftálmica,0.3 %,sercop
+S01CA01,Dexametasona con tobramicina oftálmica,0.1 % + 0.3 %,sercop
+S01EE01,Latanoprost,0.005 %,sercop
+S01GX09,Olopatadina,0.2 %,sercop
