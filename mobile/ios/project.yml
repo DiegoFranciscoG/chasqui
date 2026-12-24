@@ -1,0 +1,39 @@
+# Xcode lee este archivo con XcodeGen: `xcodegen generate` crea Chasqui.xcodeproj, que no se guarda en el repositorio.
+name: Chasqui
+options:
+  bundleIdPrefix: io.github.diegofranciscog
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Chasqui:
+    type: application
+    platform: iOS
+    scheme:
+      testTargets: []
+    sources: [Chasqui]
+    info:
+      path: Chasqui/Info.plist
+      properties:
+        CFBundleDisplayName: chasqui
+        CFBundleDevelopmentRegion: es
+        CFBundleLocalizations: [es]
+        CFBundleShortVersionString: "0.1.0"
+        UILaunchScreen: {}
+        # Compose lo exige para dibujar a 120 Hz.
+        CADisableMinimumFrameDurationOnPhone: true
+        NSCameraUsageDescription: Para leer una receta. La foto no sale del teléfono ni se guarda.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.diegofranciscog.chasqui
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        FRAMEWORK_SEARCH_PATHS: $(inherited) $(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+        OTHER_LDFLAGS: $(inherited) -framework ChasquiUi -lsqlite3 -lz
+    preBuildScripts:
+      - name: Compilar Kotlin
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ../gradlew :ui:embedAndSignAppleFrameworkForXcode
