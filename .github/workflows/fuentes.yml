@@ -27,6 +27,7 @@ jobs:
           pip install ./sources
           python -m sources --out catalogos/v1.json --update-catalog --review
           git diff --stat -- catalogs
+          sha256sum catalogs/medicines.csv
       - name: Las dos listas llegaron completas
         run: |
           python - <<'FIN'

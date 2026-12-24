@@ -35,6 +35,8 @@ class OfficialCatalogTest {
               {"number": 118, "title": "Agonistas del receptor GLP-1", "date": "2026-11-17", "atc": ["A10BJ"],
                "url": "https://www.controlsanitario.gob.ec/118.pdf"},
               {"number": 104, "title": "Finasterida", "date": "2025-07", "url": "https://www.controlsanitario.gob.ec/104.pdf"},
+              {"title": "Combinación con betametasona de uso tópico", "date": "2026-09", "general": true,
+               "url": "https://www.controlsanitario.gob.ec/nota.pdf"},
               {"number": 120, "title": "Losartán y riñón", "date": "2026-12-01", "atc": ["C09CA01"],
                "url": "https://www.controlsanitario.gob.ec/120.pdf"}
             ]
@@ -80,6 +82,14 @@ class OfficialCatalogTest {
         assertEquals(listOf(104), Catalog.reportsFor(Concept("finasterída")).map { it.number }, "escrita a mano, sin código")
         assertTrue(Catalog.reportsFor(Concept("Omeprazol", CodeSystem.ATC, "A02BC01")).isEmpty())
         assertTrue(Catalog.reportsFor(Concept("riñón")).isEmpty(), "una palabra suelta del título no es la medicina")
+    }
+
+    @Test
+    fun aReportOfDoubtfulReachIsNeverPutNextToAMedicine() {
+        Catalog.install(OfficialCatalog.parse(published))
+        assertEquals(5, Catalog.official?.safetyReports?.items?.size)
+        assertTrue(Catalog.reportsFor(Concept("Betametasona", CodeSystem.ATC, "H02AB01")).isEmpty())
+        assertTrue(Catalog.reportsFor(Concept("betametasona")).isEmpty())
     }
 
     @Test

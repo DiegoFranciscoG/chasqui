@@ -267,6 +267,7 @@ Modelo de amenazas en [SECURITY.md](SECURITY.md).
 - **Un modelo de 238 KB en lugar de un servicio en la nube.** Una receta es un dato de salud, y no debería salir del teléfono para que una máquina la lea.
 - **Las listas se publican, no se confirman en el repositorio.** La corrida diaria no crea commits. La app lleva dentro una copia para el primer día y para cuando no hay señal.
 - **Solo dos listas se actualizan solas.** Son las que tienen una página oficial que se puede leer sin cuenta. CIE-10, LOINC y las vacunas cambian poco o piden registro, así que se revisan a mano.
+- **Ante la duda, un reporte no se pone junto a ninguna medicina.** El de gotas de diclofenaco no es el de las pastillas, y una nota sobre una crema con tres ingredientes no habla de cada uno por separado. Un cruce equivocado podría hacer que alguien deje su tratamiento.
 - **Los reportes de más de tres años no se muestran junto a la medicina.** Siguen en la página de ARCSA, pero una alarma vieja en el teléfono asusta sin ayudar.
 - **Sin SNOMED CT.** Ecuador no es miembro de SNOMED International. Las alergias que no son a medicamentos usan una lista propia de 14 códigos.
 - **La cédula no se guarda.** Para confirmar en persona que la ficha es de alguien bastan su nombre y su fecha de nacimiento. La guía la define para quien sí la necesite.

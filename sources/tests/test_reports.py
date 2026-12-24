@@ -1,5 +1,5 @@
 from sources.medicines import Medicine
-from sources.reports import read_reports
+from sources.reports import Report, read_reports
 
 # Recortes de la página de ARCSA tal como está armada: enlaces partidos, repetidos y con el prefijo apuntando a otro reporte.
 BASE = "https://www.controlsanitario.gob.ec/wp-content/uploads/downloads"
@@ -70,12 +70,83 @@ def test_titles_stop_shouting_but_keep_acronyms():
 
 def test_each_report_is_tied_to_its_medicine_or_its_group():
     assert reports()[113].atc == ["C07AB02"]
-    assert reports()["Bupivacaína"].atc == ["N01BB01"]
-    assert reports()[118].atc == ["A10BJ"]
+    assert reports()[118].atc == ["A10BJ", "A10BX16"]
     assert reports()[11].atc == ["A10BK"]
     assert reports()[57].atc == ["L01EF"]
+
+
+def one(title: str, file: str = "2026/06/X.pdf", prefix: str = "Reporte de Seguridad No. 900") -> Report:
+    known = [
+        Medicine("M01AB05", "Diclofenaco", []),
+        Medicine("S01BC03", "Diclofenaco", []),
+        Medicine("D01AC01", "Clotrimazol", []),
+        Medicine("H02AB01", "Betametasona", []),
+        Medicine("D07AC01", "Betametasona", []),
+        Medicine("B05CB10", "Combinaciones (lactato de Ringer)", []),
+        Medicine("N02BE01", "Paracetamol", []),
+        Medicine("L01FD01", "Trastuzumab", []),
+        Medicine("L01FD03", "Trastuzumab emtansina", []),
+        Medicine("J05AE03", "Ritonavir", []),
+        Medicine("H03AA01", "Levotiroxina sódica", []),
+        Medicine("N05AN01", "Litio, carbonato", []),
+    ]
+    return read_reports(f'<li><a href="{BASE}/{file}">{prefix} – {title}</a></li>', known)[0]
+
+
+def test_a_generic_word_in_the_title_is_not_a_medicine():
+    assert one("PARACETAMOL (COMBINACIONES DE UN SOLO COMPONENTE Y DOSIS FIJAS)").atc == ["N02BE01"]
+
+
+def test_the_route_in_the_title_decides_between_a_pill_and_a_cream():
+    assert one("DICLOFENACO (FORMULACIONES SISTÉMICAS)").atc == ["M01AB05"]
+    assert one("BETAMETASONA DE USO TÓPICO").atc == ["D07AC01"]
+
+
+def test_without_a_route_drops_and_creams_are_left_out():
+    assert one("DICLOFENACO").atc == ["M01AB05"]
+    assert one("CLOTRIMAZOL").atc == ["D01AC01"], "solo existe en crema"
+
+
+def test_a_longer_name_is_not_its_first_word():
+    assert one("TRASTUZUMAB EMTANSINA").atc == ["L01FD03"]
+
+
+def test_the_salt_is_not_needed_to_recognize_a_medicine():
+    assert one("LEVOTIROXINA").atc == ["H03AA01"]
+    assert one("LITIO").atc == ["N05AN01"]
+
+
+def test_a_cream_that_is_not_in_the_list_is_not_replaced_by_the_pill():
+    report = one("PARACETAMOL DE USO TÓPICO")
+    assert report.atc == []
+    assert report.general
+
+
+def test_a_mixture_does_not_speak_about_each_ingredient():
+    report = one("USO INDISCRIMINADO DE LA COMBINACIÓN DE MEDICAMENTOS CON BETAMETASONA Y CLOTRIMAZOL DE USO TÓPICO")
+    assert report.atc == []
+    assert report.general
+
+
+def test_a_note_is_tied_to_a_medicine_only_after_reading_it():
+    note = one("ATAZANAVIR – RITONAVIR", prefix="Nota Informativa")
+    assert note.atc == []
+    assert note.general
+    colchicine = "Nota-Informativa-ANSM-comunica-en-el-tratamiento-con-colchicina-para-la-gota-una-nueva-dosis-mas-baja-y-un-mensaje-de-advertencia-en-las-cajas.pdf"
+    read = one("ANSM COMUNICA EN EL TRATAMIENTO CON COLCHICINA", f"2024/01/{colchicine}", "Nota Informativa")
+    assert read.atc == ["M04AC01"]
+    assert not read.general
+
+
+def test_reports_already_read_use_the_medicines_the_document_names():
+    decongestants = one("DESCONGESTIONANTES NASALES TÓPICOS", prefix="Reporte de Seguridad No. 116")
+    assert decongestants.atc == ["R01AA05", "R01AA07"]
+    progestogens = one("ALGUNOS PROGESTÁGENOS", prefix="Reporte de Seguridad No. 117").atc
+    assert "G03DB01" not in progestogens, "el documento no atribuye el riesgo a la didrogesterona"
+    assert "G03AC09" in progestogens
 
 
 def test_a_report_about_an_unknown_medicine_stays_without_code():
     page = f'<li><a href="{BASE}/2025/07/FINASTERIDA.pdf">Reporte de Seguridad No. 104 – FINASTERIDA</a></li>'
     assert read_reports(page, MEDICINES)[0].atc == []
+    assert not read_reports(page, MEDICINES)[0].general, "quien la escribió a mano la reconoce por el nombre"

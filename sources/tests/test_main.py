@@ -45,7 +45,7 @@ def run(document: Path, tmp_path: Path, monkeypatch, capsys):
 def test_reads_both_pages_and_ties_the_report_to_the_medicine(run):
     code, published, _ = run()
     assert code == 0
-    assert len(published["medicines"]["items"]) == 6
+    assert len(published["medicines"]["items"]) == 12
     assert published["medicines"]["source"]["url"] == PDF
     assert published["safetyReports"]["items"][0]["atc"] == ["A02BC01"]
 

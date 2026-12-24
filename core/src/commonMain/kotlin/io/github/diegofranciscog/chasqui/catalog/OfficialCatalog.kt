@@ -26,6 +26,8 @@ data class SafetyReport(
     val url: String,
     val number: Int? = null,
     val atc: List<String> = emptyList(),
+    /** El título no deja saber de qué medicina habla: sale en la lista, nunca junto a una medicina. */
+    val general: Boolean = false,
 )
 
 /**

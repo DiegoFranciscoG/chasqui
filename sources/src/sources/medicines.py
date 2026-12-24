@@ -1,6 +1,7 @@
 """Cuadro Nacional de Medicamentos Básicos: encuentra el documento vigente y saca de él código, nombre y concentraciones."""
 
 import re
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urljoin
@@ -13,6 +14,9 @@ from .text import GOVERNMENT, fold, squeeze
 ATC = re.compile(r"[A-Z]\d{2}[A-Z]{2}(\d{2})?")
 # Una concentración corta y con número sirve como sugerencia. Una receta de sales o una nota, no.
 STRENGTH = re.compile(r"[\d(][^•]{0,38}")
+# El documento trae erratas como «10 m». Una unidad que no está aquí no se sugiere a nadie.
+WORDS = {"mg", "mcg", "g", "ml", "mEq", "UI", "U", "dosis", "hora", "varillas", "de", "que", "equivale", "a"}
+INSULIN = "A10A"
 
 
 @dataclass(frozen=True)
@@ -59,20 +63,38 @@ def read_medicines(path: Path) -> list[Medicine]:
 
 
 def _medicine_rows(table: list[list[str | None]]):
+    last = ("", "")
     for cells in table:
         atc, name, form, strength = (*(cell or "" for cell in cells[:4]), "", "", "", "")[:4]
-        # Las filas de grupo solo traen código y nombre.
-        if ATC.fullmatch(atc := atc.strip()) and squeeze(form):
-            yield atc, _mend(name), squeeze(form), _strength(strength)
+        atc = re.sub(r"\s", "", atc)
+        if not squeeze(form):
+            # Las filas de grupo solo traen código y nombre.
+            last = ("", "")
+            continue
+        if not atc and not name.strip():
+            # Celdas unidas: otra presentación de la medicina de arriba.
+            atc, name = last
+        if ATC.fullmatch(atc):
+            last = (atc, name)
+            yield atc, _name(name), squeeze(form), _strength(atc, strength)
+        elif re.search(r"\d", strength):
+            print(f"fila sin leer: {atc} {squeeze(name)} {squeeze(form)} {squeeze(strength)}", file=sys.stderr)
 
 
-def _mend(text: str) -> str:
-    """Une las palabras que el ancho de la columna partió con guion."""
-    return squeeze(re.sub(r"(?<=[a-záéíóúñ])-\n(?=[a-záéíóúñ])", "", text))
+def _name(text: str) -> str:
+    """Une las palabras que el ancho de la columna partió con guion y deja fuera la receta de los complejos."""
+    text = re.sub(
+        r"(\S*[a-záéíóúñ])-\n(?=[a-záéíóúñ])", lambda m: m[1] + ("-" if "-" in m[1] else ""), text, flags=re.IGNORECASE
+    )
+    return squeeze(re.split(r":?\s*(?:•|\(cid:127\))|\bNOTA\b", text)[0]).rstrip(" .:")
 
 
-def _strength(text: str) -> str:
+def _strength(atc: str, text: str) -> str:
     text = squeeze(re.split(r"\bnota\b", text, flags=re.IGNORECASE)[0])
-    text = re.sub(r"(?<=\d)\.(?=\d{3}\b)", "", text)
-    text = re.sub(r"(?<=\d),(?=\d)", ".", text).replace("mL", "ml")
-    return text if STRENGTH.fullmatch(text) else ""
+    # 5.000 son cinco mil, pero 0.125 no es ciento veinticinco.
+    text = re.sub(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?!\d)", lambda m: m[0].replace(".", ""), text)
+    text = re.sub(r"(?<=\d),(?=\d)", ".", text).replace("mL", "ml").replace("Ul", "UI").replace("mg de +", "mg +")
+    known = set(re.findall(r"[^\W\d_]+", text)) <= WORDS
+    if not STRENGTH.fullmatch(text) or not known or (atc.startswith(INSULIN) and "UI" not in text):
+        return ""
+    return text

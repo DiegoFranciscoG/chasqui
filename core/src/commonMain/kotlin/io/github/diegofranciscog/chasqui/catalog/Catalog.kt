@@ -80,6 +80,7 @@ object Catalog {
         val words = medicine.text.words()
         return reports.filter { report ->
             when {
+                report.general -> false
                 report.atc.isEmpty() -> words.isNotEmpty() && report.title.words().containsAll(words)
                 else -> code != null && report.atc.any { code.startsWith(it) }
             }

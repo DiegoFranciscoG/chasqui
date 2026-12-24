@@ -12,6 +12,8 @@ def review(published: dict) -> list[str]:
     if reports:
         lines.append(f"safetyReports: {len(reports)}")
         for r in reports:
-            matched = ", ".join(f"{atc} {names.get(atc, '')}".strip() for atc in r["atc"]) or "ninguna"
+            matched = ", ".join(f"{atc} {names.get(atc, '')}".strip() for atc in r["atc"]) or (
+                "en duda" if r.get("general") else "ninguna"
+            )
             lines.append(" | ".join((str(r["number"] or "nota"), r["date"], matched, r["title"], r["url"])))
     return lines
