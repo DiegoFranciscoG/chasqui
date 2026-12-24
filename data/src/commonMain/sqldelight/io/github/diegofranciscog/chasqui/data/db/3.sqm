@@ -1,0 +1,6 @@
+-- Última lista oficial descargada. Es la misma para todo el mundo y no dice nada de la persona, así que no se cifra.
+CREATE TABLE official_catalog (
+    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),
+    content TEXT NOT NULL,
+    fetched_at INTEGER NOT NULL
+);

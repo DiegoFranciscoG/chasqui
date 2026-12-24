@@ -1,0 +1,5 @@
+select:
+SELECT content, fetched_at FROM official_catalog WHERE id = 1;
+
+save:
+INSERT OR REPLACE INTO official_catalog (id, content, fetched_at) VALUES (1, ?, ?);

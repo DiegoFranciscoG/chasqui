@@ -9,7 +9,7 @@ A03FA01,Metoclopramida,10 mg,atc
 A03FA03,Domperidona,10 mg,atc
 A04AA01,Ondansetrón,4 mg;8 mg,sercop
 A06AD11,Lactulosa,65 %,atc
-A07CA00,Sales de rehidratación oral,,sercop
+A07CA,Sales de rehidratación oral,,sercop
 A07DA03,Loperamida,2 mg,atc
 A07EC02,Mesalazina,500 mg,sercop
 A10AB01,Insulina humana regular,100 UI/ml,atc
@@ -20,7 +20,7 @@ A10BB01,Glibenclamida,5 mg,atc
 A10BK03,Empagliflozina,10 mg;25 mg,atc
 A11CC04,Calcitriol,0.5 mcg,sercop
 A11CC05,Colecalciferol,1000 UI;2000 UI,atc
-A11DB00,Complejo B,,sercop
+A11DB,Complejo B,,sercop
 A11GA01,Ácido ascórbico,500 mg;1 g,atc
 A12CB01,Sulfato de zinc,2 mg/ml;5 mg/ml,sercop
 B01AA03,Warfarina,5 mg,atc
@@ -30,7 +30,7 @@ B01AC24,Ticagrelor,90 mg,sercop
 B01AF01,Rivaroxabán,2.5 mg;10 mg;15 mg;20 mg,sercop
 B02AA02,Ácido tranexámico,500 mg,sercop
 B03AA07,Sulfato ferroso,50 mg;100 mg,sercop
-B03AD00,Hierro con ácido fólico,60 mg + 400 mcg,sercop
+B03AD,Hierro con ácido fólico,60 mg + 400 mcg,sercop
 B03BB01,Ácido fólico,1 mg;5 mg,sercop
 C01AA05,Digoxina,0.25 mg,sercop
 C01BD01,Amiodarona,200 mg,sercop

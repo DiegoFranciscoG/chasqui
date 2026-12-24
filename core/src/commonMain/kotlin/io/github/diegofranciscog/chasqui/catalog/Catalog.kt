@@ -2,6 +2,8 @@ package io.github.diegofranciscog.chasqui.catalog
 
 import io.github.diegofranciscog.chasqui.model.CodeSystem
 import io.github.diegofranciscog.chasqui.model.Concept
+import io.github.diegofranciscog.chasqui.model.PartialDate
+import kotlin.concurrent.Volatile
 
 data class MedicineEntry(val atc: String, val name: String, val strengths: List<String>) {
     fun toConcept(): Concept = Concept(name, CodeSystem.ATC, atc)
@@ -12,13 +14,24 @@ data class AllergenEntry(val concept: Concept, val atcGroups: List<String>)
 
 data class LabEntry(val concept: Concept, val unit: String?)
 
-/** Diccionarios que viajan dentro de la app y de la web, para leer un QR sin internet. */
+/**
+ * Diccionarios que viajan dentro de la app y de la web, para leer un QR sin internet.
+ * [install] pone encima la última lista oficial descargada.
+ */
 object Catalog {
-    val medicines: List<MedicineEntry> by lazy {
+    private val builtIn: List<MedicineEntry> by lazy {
         rows(CatalogData.medicines).map { (atc, name, strengths) ->
             MedicineEntry(atc, name, strengths.split(';').filter { it.isNotBlank() })
         }
     }
+
+    @Volatile
+    private var installed: Installed? = null
+
+    /** Última lista oficial instalada, con sus fechas; null si solo está la que vino con la app. */
+    val official: OfficialCatalog? get() = installed?.catalog
+
+    val medicines: List<MedicineEntry> get() = installed?.medicines ?: builtIn
 
     val conditions: List<Concept> by lazy { concepts(CatalogData.conditions, CodeSystem.ICD10) }
 
@@ -40,20 +53,53 @@ object Catalog {
     private val index: Map<Pair<CodeSystem, String>, String> by lazy {
         buildMap {
             allergens.forEach { put(it.concept.key(), it.concept.text) }
-            (conditions + vaccines + labs.map { it.concept } + medicines.map { it.toConcept() }).forEach {
+            (conditions + vaccines + labs.map { it.concept } + builtIn.map { it.toConcept() }).forEach {
                 put(it.key(), it.text)
             }
         }
     }
 
     /** Nombre en español de un código, o null si el diccionario no lo trae. */
-    fun nameOf(system: CodeSystem, code: String): String? = index[system to code]
+    fun nameOf(system: CodeSystem, code: String): String? =
+        installed?.names?.get(code)?.takeIf { system == CodeSystem.ATC } ?: index[system to code]
+
+    /** Reemplaza la lista anterior completa. Lo que ya no está en el cuadro nacional conserva su nombre. */
+    fun install(catalog: OfficialCatalog) {
+        installed = Installed(catalog, builtIn)
+    }
+
+    /** Vuelve a la lista que vino con la app. */
+    fun reset() {
+        installed = null
+    }
+
+    /** Reportes de ARCSA sobre esa medicina o su grupo, el más nuevo primero. */
+    fun reportsFor(medicine: Concept): List<SafetyReport> {
+        val reports = official?.safetyReports?.items.orEmpty()
+        val code = medicine.code?.takeIf { medicine.system == CodeSystem.ATC }
+        val words = medicine.text.words()
+        return reports.filter { report ->
+            when {
+                report.atc.isEmpty() -> words.isNotEmpty() && report.title.words().containsAll(words)
+                else -> code != null && report.atc.any { code.startsWith(it) }
+            }
+        }.sortedByDescending { it.date }
+    }
 
     /** Busca medicinas por nombre, sin importar tildes ni mayúsculas. */
     fun searchMedicines(query: String, limit: Int = 8): List<MedicineEntry> =
         search(medicines, query, limit) { it.name }
 
+    fun searchAllergens(query: String, limit: Int = 8): List<AllergenEntry> =
+        search(allergens, query, limit) { it.concept.text }
+
     fun searchConditions(query: String, limit: Int = 8): List<Concept> = search(conditions, query, limit) { it.text }
+
+    /** El último reporte sobre esa medicina, si es de los tres años anteriores a [year]. Uno viejo alarma sin ayudar. */
+    fun recentReport(medicine: Concept, year: Int): SafetyReport? =
+        reportsFor(medicine).firstOrNull()?.takeIf { it.date >= PartialDate("${year - RECENT_YEARS}") }
+
+    private const val RECENT_YEARS = 3
 
     private fun Concept.key(): Pair<CodeSystem, String> = checkNotNull(system) to checkNotNull(code)
 
@@ -66,9 +112,25 @@ object Catalog {
         }.sortedBy { (_, at) -> at }.take(limit).map { (item, _) -> item }
     }
 
-    private fun concepts(csv: String, system: CodeSystem): List<Concept> =
-        rows(csv).map { (code, name) -> Concept(name, system, code) }
+    private fun String.words(): Set<String> = foldAccents().split(NOT_A_WORD).filter { it.length > 3 }.toSet()
 
-    private fun rows(csv: String): List<List<String>> =
-        csv.lineSequence().filter { it.isNotBlank() }.map { it.split(',') }.toList()
+    private val NOT_A_WORD = Regex("[^a-z0-9]+")
+
+    /** Lista oficial ya mezclada con la de la app, para no repetir el trabajo en cada búsqueda. */
+    private class Installed(val catalog: OfficialCatalog, builtIn: List<MedicineEntry>) {
+        val medicines: List<MedicineEntry> = run {
+            val before = builtIn.associateBy { it.atc }
+            val current = catalog.medicines?.items.orEmpty().associate {
+                it.atc to MedicineEntry(it.atc, it.name, (it.strengths + before[it.atc]?.strengths.orEmpty()).distinct())
+            }
+            (before + current).values.toList()
+        }
+        val names: Map<String, String> = medicines.associate { it.atc to it.name }
+    }
+
+    private fun concepts(table: String, system: CodeSystem): List<Concept> =
+        rows(table).map { (code, name) -> Concept(name, system, code) }
+
+    private fun rows(table: String): List<List<String>> =
+        table.lineSequence().filter { it.isNotBlank() }.map { it.split('\t') }.toList()
 }

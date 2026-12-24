@@ -53,6 +53,9 @@ data class ShareEvent(
     val detail: ShareDetail,
 )
 
+/** Lista oficial tal como se descargó. */
+class SavedCatalog(val content: String, val fetchedAt: Long)
+
 /** Ficha guardada en el teléfono. Todo contenido clínico se cifra antes de tocar SQLite. */
 @OptIn(ExperimentalUuidApi::class)
 class SummaryStore private constructor(
@@ -124,6 +127,12 @@ class SummaryStore private constructor(
     }
 
     suspend fun markRevoked(id: String) = mutex.withLock { database.shareEventQueries.revoke(clock(), id) }
+
+    suspend fun savedCatalog(): SavedCatalog? = mutex.withLock {
+        database.officialCatalogQueries.select().executeAsOneOrNull()?.let { SavedCatalog(it.content, it.fetched_at) }
+    }
+
+    suspend fun saveCatalog(content: String) = mutex.withLock { database.officialCatalogQueries.save(content, clock()) }
 
     /** Derecho de eliminación (LOPDP, art. 15): borra las filas, compacta el archivo y destruye la clave. */
     suspend fun eraseEverything() = mutex.withLock {

@@ -15,13 +15,25 @@ abstract class GenerateCatalogs : DefaultTask() {
     @get:OutputDirectory
     abstract val output: DirectoryProperty
 
+    /** Separa una fila de CSV. Los nombres oficiales pueden traer comas, y entonces vienen entre comillas. */
+    private fun columns(line: String): List<String> =
+        Regex("(?:^|,)(?:\"((?:[^\"]|\"\")*)\"|([^,]*))").findAll(line).map {
+            it.groups[1]?.value?.replace("\"\"", "\"") ?: it.groupValues[2]
+        }.toList()
+
+    private fun escape(columns: List<String>): String {
+        require(columns.none { '\t' in it }) { "Tabulador en $columns" }
+        return columns.joinToString("\t").replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$").replace("\t", "\\t")
+    }
+
     @TaskAction
     fun generate() {
         val names = listOf("medicines", "conditions", "allergens", "labs", "vaccines")
         val body = names.joinToString("\n\n") { name ->
             val rows = csv.file("$name.csv").get().asFile.readLines(Charsets.UTF_8).drop(1).filter { it.isNotBlank() }
-            rows.forEach { require('"' !in it && '$' !in it) { "$name.csv: comillas o signo de dólar en: $it" } }
-            "    const val $name: String =\n" + rows.joinToString(" +\n") { "        \"$it\\n\"" }
+            // Java no admite una constante de más de 64 KB, y el cuadro nacional crece con cada revisión.
+            val chunks = rows.chunked(200).map { chunk -> chunk.joinToString(" +\n") { "            \"${escape(columns(it))}\\n\"" } }
+            "    val $name: String get() = listOf(\n${chunks.joinToString("") { "$it,\n" }}    ).joinToString(\"\")"
         }
         val target = output.file("io/github/diegofranciscog/chasqui/catalog/CatalogData.kt").get().asFile
         target.parentFile.mkdirs()
