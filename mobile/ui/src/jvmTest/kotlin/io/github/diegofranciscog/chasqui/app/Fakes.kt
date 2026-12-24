@@ -99,7 +99,7 @@ val TestLook: Look by lazy {
 }
 
 /** Raíz del repositorio: las pruebas leen los archivos originales y no el paquete, así sirven en cualquier versión de Compose. */
-private val root = File(System.getProperty("chasqui.root") ?: "../..")
+internal val root = File(System.getProperty("chasqui.root") ?: "../..")
 
 private fun font(name: String) = File(root, "mobile/ui/src/commonMain/composeResources/font/$name.ttf").readBytes()
 

@@ -87,7 +87,7 @@ class AppFlowTest {
         val list = rule.onNode(androidx.compose.ui.test.hasScrollToIndexAction())
         rule.waitUntil(10_000) { services.catalogs.official.value != null }
         list.performScrollToNode(hasText("ARCSA publicó en noviembre de 2026", substring = true))
-        rule.onNode(hasText("No la dejes por tu cuenta", substring = true)).assertIsDisplayed()
+        rule.onNode(hasText("No dejes la medicina por tu cuenta", substring = true)).assertIsDisplayed()
         rule.onNodeWithText("Leer el reporte").assertIsDisplayed()
         rule.onNode(hasText("reporte viejo", substring = true)).assertDoesNotExist()
     }

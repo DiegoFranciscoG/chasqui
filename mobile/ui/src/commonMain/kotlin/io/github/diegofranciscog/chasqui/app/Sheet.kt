@@ -182,7 +182,7 @@ private fun ReportNote(category: Category, report: SafetyReport) {
     ) {
         Text(
             "ARCSA publicó ${report.date.spokenWhen()} un reporte de seguridad: ${report.title}. " +
-                "No la dejes por tu cuenta, pregúntale a tu médico.",
+                "No dejes la medicina por tu cuenta, pregúntale a tu médico.",
             style = MaterialTheme.typography.bodyMedium,
             color = palette.alert,
         )

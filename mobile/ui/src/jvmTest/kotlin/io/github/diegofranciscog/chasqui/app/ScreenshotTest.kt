@@ -8,6 +8,9 @@ import io.github.diegofranciscog.chasqui.demo.DemoPatient
 import io.github.diegofranciscog.chasqui.model.CodeSystem
 import io.github.diegofranciscog.chasqui.model.Concept
 import io.github.diegofranciscog.chasqui.model.Medication
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.respond
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.skia.EncodedImageFormat
 import org.junit.Assume.assumeTrue
@@ -42,7 +45,12 @@ class ScreenshotTest {
         shoot("codigo-claro", shown, dark = false) { Surface { CardResult(card, onBack = {}) } }
     }
 
-    private fun filled(photo: ByteArray? = null) = services(openStore().also { runBlocking { it.fill(DemoPatient) } }, FakeDevice(photo))
+    private fun filled(photo: ByteArray? = null) =
+        services(openStore().also { runBlocking { it.fill(DemoPatient) } }, FakeDevice(photo), officialList())
+
+    /** Tres medicinas y tres reportes verdaderos, copiados de la lista publicada. */
+    private fun officialList() =
+        HttpClient(MockEngine { respond(File(root, "viewer/tests/fixtures/catalogo.json").readText()) })
 
     private fun shoot(
         name: String,
