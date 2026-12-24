@@ -40,7 +40,12 @@ function pick(suggestion: Suggestion) {
   {#if typed.length > 1}
     <ul aria-label="Sugerencias">
       {#each found as suggestion (suggestion.concept.code)}
-        <li><button type="button" onclick={() => pick(suggestion)}>{suggestion.concept.text}</button></li>
+        <li>
+          <button type="button" onclick={() => pick(suggestion)}>
+            {suggestion.concept.text}
+            {#if suggestion.presentation}<small>{suggestion.presentation}</small>{/if}
+          </button>
+        </li>
       {/each}
       {#if !exact}
         <li><button type="button" class="own" onclick={() => pick(asWritten())}>Poner “{typed}” como lo escribí</button></li>
@@ -73,6 +78,10 @@ function pick(suggestion: Suggestion) {
     font-weight: 700;
     text-align: left;
     cursor: pointer;
+  }
+  button small {
+    display: block;
+    font-weight: 400;
   }
   button:hover {
     background: var(--panel);

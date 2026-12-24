@@ -89,7 +89,14 @@ private fun MedicationForm(item: Medication?, actions: FormActions) {
             Medication(id, picker.concept(), strength.clean(), dosage.clean(), PartialDate.orNull(since), active),
         )
     }) { checked ->
-        ConceptField("Nombre de la medicina", picker, checked, "Escribe el nombre de la medicina", help = "El genérico, si lo sabes: está en letra pequeña en la caja")
+        ConceptField(
+            "Nombre de la medicina",
+            picker,
+            checked,
+            "Escribe el nombre de la medicina",
+            help = "El genérico, si lo sabes: está en letra pequeña en la caja",
+            detail = Catalog::presentationOf,
+        )
         val known = Catalog.medicines.firstOrNull { it.atc == picker.code }?.strengths.orEmpty()
         if (known.isNotEmpty() && known.size <= 6) {
             Choice("Presentación", known.map { it to it }, strength, { strength = it }, perRow = 3)
@@ -233,6 +240,7 @@ private fun ConceptField(
     checked: Boolean,
     missing: String,
     help: String? = null,
+    detail: (Concept) -> String? = { null },
     onChoose: (Concept) -> Unit = {},
 ) {
     Field(label, picker.text, picker::type, help = help, error = missing.takeIf { checked && !picker.isValid })
@@ -240,16 +248,17 @@ private fun ConceptField(
     if (suggestions.isNotEmpty()) {
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
             for (concept in suggestions) {
-                Text(
-                    concept.text,
+                Column(
                     Modifier.fillMaxWidth().heightIn(min = 48.dp)
                         .clickable(role = Role.Button) {
                             picker.choose(concept)
                             onChoose(concept)
                         }
                         .padding(horizontal = 16.dp, vertical = 12.dp),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+                ) {
+                    Text(concept.text, style = MaterialTheme.typography.bodyLarge)
+                    detail(concept)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                }
                 Rule()
             }
         }

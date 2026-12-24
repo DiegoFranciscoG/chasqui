@@ -104,6 +104,8 @@ export interface Draft {
 export interface Suggestion {
   concept: Concept;
   strengths: string[];
+  /** Solo si otra medicina se llama igual. */
+  presentation?: string | null;
 }
 
 interface Source {

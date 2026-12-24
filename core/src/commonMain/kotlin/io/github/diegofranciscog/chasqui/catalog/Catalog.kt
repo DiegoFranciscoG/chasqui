@@ -89,7 +89,14 @@ object Catalog {
 
     /** Busca medicinas por nombre, sin importar tildes ni mayúsculas. */
     fun searchMedicines(query: String, limit: Int = 8): List<MedicineEntry> =
-        search(medicines, query, limit) { it.name }
+        search(medicines.distinctBy { it.name.foldAccents() to it.strengths }, query, limit) { it.name }
+
+    /** Presentaciones de una medicina cuyo nombre se repite: la aspirina de 100 mg no se usa como la de 500 mg. */
+    fun presentationOf(medicine: Concept): String? {
+        val entry = medicines.firstOrNull { it.atc == medicine.code } ?: return null
+        val repeated = medicines.any { it.atc != entry.atc && it.name.equals(entry.name, ignoreCase = true) }
+        return if (repeated) entry.strengths.take(SHOWN_STRENGTHS).joinToString(", ").ifEmpty { null } else null
+    }
 
     fun searchAllergens(query: String, limit: Int = 8): List<AllergenEntry> =
         search(allergens, query, limit) { it.concept.text }
@@ -101,6 +108,7 @@ object Catalog {
         reportsFor(medicine).firstOrNull()?.takeIf { it.date >= PartialDate("${year - RECENT_YEARS}") }
 
     private const val RECENT_YEARS = 3
+    private const val SHOWN_STRENGTHS = 3
 
     private fun Concept.key(): Pair<CodeSystem, String> = checkNotNull(system) to checkNotNull(code)
 

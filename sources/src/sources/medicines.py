@@ -2,6 +2,7 @@
 
 import re
 import sys
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urljoin
@@ -16,7 +17,14 @@ ATC = re.compile(r"[A-Z]\d{2}[A-Z]{2}(\d{2})?")
 STRENGTH = re.compile(r"[\d(][^•]{0,38}")
 # El documento trae erratas como «10 m». Una unidad que no está aquí no se sugiere a nadie.
 WORDS = {"mg", "mcg", "g", "ml", "mEq", "UI", "U", "dosis", "hora", "varillas", "de", "que", "equivale", "a"}
+LOOSE = re.compile(r"\b(?:mg|mcg|g|ml|UI|U) \d")
 INSULIN = "A10A"
+USES = {
+    "oftalmic": " (para los ojos)",
+    "cutane": " (para la piel)",
+    "vaginal": " (vaginal)",
+    "nasal": " (nasal)",
+}
 
 
 @dataclass(frozen=True)
@@ -46,20 +54,32 @@ def find_document(page: str, base: str) -> Document:
 
 def read_medicines(path: Path) -> list[Medicine]:
     names: dict[str, str] = {}
+    forms: dict[str, set[str]] = {}
     strengths: dict[str, list[tuple[bool, str]]] = {}
     with pdfplumber.open(path) as pdf:
         for page in pdf.pages:
             for table in page.extract_tables():
                 for atc, name, form, strength in _medicine_rows(table):
                     names.setdefault(atc, name)
+                    forms.setdefault(atc, set()).add(fold(form))
                     found = strengths.setdefault(atc, [])
                     if strength:
                         found.append(("oral" not in fold(form), strength))
             page.close()
+    repeated = Counter(names.values())
     return [
-        Medicine(atc, name, list(dict.fromkeys(text for _, text in sorted(strengths[atc], key=lambda s: s[0]))))
+        Medicine(
+            atc,
+            name + (_use(forms[atc]) if repeated[name] > 1 else ""),
+            list(dict.fromkeys(text for _, text in sorted(strengths[atc], key=lambda s: s[0]))),
+        )
         for atc, name in names.items()
     ]
+
+
+def _use(forms: set[str]) -> str:
+    """La crema y la pastilla se llaman igual en el documento, y quien busca necesita distinguirlas."""
+    return next((label for word, label in USES.items() if all(word in form for form in forms)), "")
 
 
 def _medicine_rows(table: list[list[str | None]]):
@@ -91,10 +111,13 @@ def _name(text: str) -> str:
 
 def _strength(atc: str, text: str) -> str:
     text = squeeze(re.split(r"\bnota\b", text, flags=re.IGNORECASE)[0])
-    # 5.000 son cinco mil, pero 0.125 no es ciento veinticinco.
-    text = re.sub(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?!\d)", lambda m: m[0].replace(".", ""), text)
+    # 5.000 son cinco mil y 1'000.000 un millón, pero 0.125 no es ciento veinticinco.
+    text = re.sub(r"(?<![\d.,])[1-9]\d{0,2}(?:['’.]\d{3})+(?!\d)", lambda m: re.sub(r"\D", "", m[0]), text)
     text = re.sub(r"(?<=\d),(?=\d)", ".", text).replace("mL", "ml").replace("Ul", "UI").replace("mg de +", "mg +")
+    text = re.sub(r"(\d\.\d*?[1-9])0+(?!\d)", r"\1", text)
+    text = re.sub(r"(?<=\d) ?%", " %", text)
     known = set(re.findall(r"[^\W\d_]+", text)) <= WORDS
-    if not STRENGTH.fullmatch(text) or not known or (atc.startswith(INSULIN) and "UI" not in text):
+    loose = LOOSE.search(text)
+    if not STRENGTH.fullmatch(text) or not known or loose or (atc.startswith(INSULIN) and "UI" not in text):
         return ""
     return text

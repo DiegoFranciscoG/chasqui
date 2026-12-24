@@ -91,7 +91,7 @@ private class Draft(
 }
 
 @Serializable
-private class Suggestion(val concept: Concept, val strengths: List<String> = emptyList())
+private class Suggestion(val concept: Concept, val strengths: List<String> = emptyList(), val presentation: String? = null)
 
 @Serializable
 private class InstalledMedicines(val source: CatalogSource, val readOn: String, val count: Int)
@@ -175,7 +175,9 @@ fun resetCatalog() = Catalog.reset()
 @JsExport
 fun suggest(kind: String, query: String): String {
     val found = when (kind) {
-        "medicine" -> Catalog.searchMedicines(query).map { Suggestion(it.toConcept(), it.strengths) }
+        "medicine" -> Catalog.searchMedicines(query).map {
+            Suggestion(it.toConcept(), it.strengths, Catalog.presentationOf(it.toConcept()))
+        }
         "allergen" -> Catalog.searchAllergens(query).map { Suggestion(it.concept) }
         "condition" -> Catalog.searchConditions(query).map { Suggestion(it) }
         else -> emptyList()

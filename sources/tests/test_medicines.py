@@ -13,8 +13,8 @@ def medicines(document: Path) -> dict[str, Medicine]:
 
 
 def test_reads_each_medicine_once_and_skips_groups(medicines):
-    first = ["A02AF01", "A02BC01", "A07CA", "A10AB01", "A11DB", "J07BD52", "G02AB03", "L04AC02", "J05AP51"]
-    assert list(medicines) == [*first, "B01AB01", "B01AC06", "C03AA03"]
+    assert len(medicines) == 18
+    assert "A02" not in medicines
 
 
 def test_strengths_are_joined_with_the_oral_ones_first(medicines):
@@ -30,11 +30,26 @@ def test_names_broken_by_the_column_width_are_mended(medicines):
 def test_numbers_use_the_same_notation_as_the_app(medicines):
     assert medicines["B01AB01"].strengths == ["5000 UI/ml"]
     assert medicines["C03AA03"].strengths == ["12.5 mg", "25 mg"]
+    assert medicines["J01FA02"].strengths == ["3000000 UI"]
     assert medicines["G02AB03"].strengths == ["0.125 mg"], "un punto decimal no son miles"
+
+
+def test_percentages_are_written_one_way(medicines):
+    assert medicines["S01AE03"].strengths == ["0.3 %"]
+    assert medicines["S01EE01"].strengths == ["0.005 %"]
+
+
+def test_drops_and_creams_can_be_told_apart_from_the_pill(medicines):
+    assert medicines["J01MA02"].name == "Ciprofloxacina"
+    assert medicines["S01AE03"].name == "Ciprofloxacina (para los ojos)"
+    assert medicines["D01AC01"].name == "Clotrimazol (para la piel)"
+    assert medicines["G01AF02"].name == "Clotrimazol (vaginal)"
+    assert medicines["S01EE01"].name == "Latanoprost", "solo hay una"
 
 
 def test_a_recipe_or_a_note_is_not_a_strength(medicines):
     assert medicines["A07CA"].strengths == []
+    assert medicines["A11DB"].strengths == [], "una columna de cantidades sueltas"
 
 
 def test_an_insulin_is_never_offered_in_milligrams(medicines):

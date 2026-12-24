@@ -23,7 +23,11 @@ class OfficialCatalogTest {
             "items": [
               {"atc": "C09CA01", "name": "Losartán", "strengths": ["50 mg", "100 mg"]},
               {"atc": "A04AD12", "name": "Aprepitant", "strengths": ["80 mg", "125 mg"]},
-              {"atc": "A07CA", "name": "Sales de rehidratación oral"}
+              {"atc": "A07CA", "name": "Sales de rehidratación oral"},
+              {"atc": "G02CB03", "name": "Cabergolina", "strengths": ["0.5 mg"]},
+              {"atc": "N04BC06", "name": "Cabergolina", "strengths": ["0.5 mg"]},
+              {"atc": "G03AC03", "name": "Levonorgestrel", "strengths": ["0.03 mg", "52 mg"]},
+              {"atc": "G03AD01", "name": "Levonorgestrel", "strengths": ["1.5 mg"]}
             ]
           },
           "safetyReports": {
@@ -72,6 +76,16 @@ class OfficialCatalogTest {
         val losartan = Catalog.medicines.single { it.atc == "C09CA01" }
         assertEquals(losartan.strengths.distinct(), losartan.strengths)
         assertTrue(losartan.strengths.containsAll(listOf("50 mg", "100 mg")))
+    }
+
+    @Test
+    fun medicinesWithTheSameNameAreToldApartByTheirPresentation() {
+        Catalog.install(OfficialCatalog.parse(published))
+        val found = Catalog.searchMedicines("levonorgestrel").filter { it.name == "Levonorgestrel" }
+        assertEquals(setOf<String?>("0.03 mg, 52 mg", "1.5 mg"), found.map { Catalog.presentationOf(it.toConcept()) }.toSet())
+        assertEquals(1, Catalog.searchMedicines("cabergolina").size, "la misma, con la misma presentación")
+        assertEquals(null, Catalog.presentationOf(Catalog.searchMedicines("aprepitant").single().toConcept()))
+        assertEquals(null, Catalog.presentationOf(Concept("escrita a mano")))
     }
 
     @Test
