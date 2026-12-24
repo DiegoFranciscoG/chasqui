@@ -18,6 +18,8 @@ registrado como dispositivo médico ni ha pasado una auditoría externa.
 | Alguien firma diciendo ser un hospital | Una clave que viaja dentro del QR solo vale para "declarado por el paciente" |
 | Entran al servidor de enlaces | Guarda archivos ya cifrados en el teléfono; la clave viaja en el QR y nunca llega al servidor. Los identificadores y códigos se guardan como hash |
 | Adivinan un enlace o su código | 256 bits en la dirección, límite de por vida de intentos fallidos y límite de peticiones por IP |
+| Cambian la lista de medicinas o un reporte de ARCSA | Se descarga por HTTPS de la página del proyecto y se comprueba completa: un código mal formado o un enlace fuera de `gob.ec` la rechaza entera. No cambia nada de lo que la persona anotó |
+| Alguien usa después el navegador donde se escribió una ficha | Lo escrito vive solo en la memoria de la pestaña: se borra al salir, al cerrar o a los diez minutos sin uso |
 | Un QR malicioso | Límite al descomprimir (2 MB), solo HTTPS, y todo texto se muestra como texto, nunca como HTML |
 
 ## Lo que no cubre

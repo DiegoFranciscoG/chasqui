@@ -66,7 +66,7 @@ La cédula no se guarda. La ley de datos personales pide usar solo lo necesario,
 
 ## En el teléfono
 
-SQLite con el esquema en las migraciones [`1.sqm` y `2.sqm`](../data/src/commonMain/sqldelight/io/github/diegofranciscog/chasqui/data/db). Todo el contenido va cifrado con AES-256-GCM, y la clave vive en Android Keystore o en el llavero de iOS.
+SQLite con el esquema en las migraciones [`1.sqm`, `2.sqm` y `3.sqm`](../data/src/commonMain/sqldelight/io/github/diegofranciscog/chasqui/data/db). Todo lo que habla de la persona va cifrado con AES-256-GCM, y la clave vive en Android Keystore o en el llavero de iOS.
 
 ```mermaid
 erDiagram
@@ -89,6 +89,11 @@ erDiagram
         INTEGER revoked_at
         BLOB ciphertext
     }
+    official_catalog {
+        INTEGER id PK "siempre 1"
+        TEXT content "listas publicadas, en JSON"
+        INTEGER fetched_at
+    }
 ```
 
 | Tabla | Para qué | Qué queda en claro |
@@ -96,8 +101,22 @@ erDiagram
 | `record` | Una fila por dato de la ficha | El tipo y la fecha de cambio, para ordenar sin descifrar todo |
 | `signing_key` | La clave que firma los QR; solo una fila | La clave pública |
 | `share_event` | Con quién se compartió, y cómo anular un enlace | El canal y las fechas |
+| `official_catalog` | Las últimas listas oficiales, para usarlas sin internet | Todo: son públicas y las mismas para cualquiera |
 
 "Borrar todo" destruye la clave antes de borrar las filas: aunque quede una copia del archivo, ya no se puede leer.
+
+## Listas oficiales
+
+La corrida diaria publica un solo archivo, [`catalogos/v1.json`](https://diegofranciscog.github.io/chasqui/catalogos/v1.json). La app y la página lo comprueban completo antes de usarlo; si algo no cuadra, siguen con el anterior.
+
+| Campo | Tipo | Regla |
+|---|---|---|
+| `version` | número | Siempre 1. Otro valor se rechaza. |
+| `checkedOn` | fecha | Día de la última corrida. |
+| `medicines.source`, `safetyReports.source` | nombre y dirección | Solo sitios `gob.ec`. |
+| `medicines.readOn`, `safetyReports.readOn` | fecha | Día en que esa lista se leyó de verdad. Es anterior a `checkedOn` si la fuente no respondió. |
+| `medicines.items` | código ATC, nombre y concentraciones | Al menos 300, y no menos del 85 % de la vez anterior. |
+| `safetyReports.items` | número, título, fecha, dirección y códigos ATC | Al menos 80. Sin códigos si no se reconoció la medicina. |
 
 ## En el servidor de enlaces
 

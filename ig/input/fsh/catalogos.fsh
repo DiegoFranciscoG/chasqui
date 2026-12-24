@@ -75,7 +75,7 @@ Description: "Principios activos en ATC, tomados de compras públicas y de uso c
 * $atc#A03FA03
 * $atc#A04AA01
 * $atc#A06AD11
-* $atc#A07CA00
+* $atc#A07CA
 * $atc#A07DA03
 * $atc#A07EC02
 * $atc#A10AB01
@@ -86,7 +86,7 @@ Description: "Principios activos en ATC, tomados de compras públicas y de uso c
 * $atc#A10BK03
 * $atc#A11CC04
 * $atc#A11CC05
-* $atc#A11DB00
+* $atc#A11DB
 * $atc#A11GA01
 * $atc#A12CB01
 * $atc#B01AA03
@@ -96,7 +96,7 @@ Description: "Principios activos en ATC, tomados de compras públicas y de uso c
 * $atc#B01AF01
 * $atc#B02AA02
 * $atc#B03AA07
-* $atc#B03AD00
+* $atc#B03AD
 * $atc#B03BB01
 * $atc#C01AA05
 * $atc#C01BD01
