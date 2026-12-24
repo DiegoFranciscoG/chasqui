@@ -1,0 +1,62 @@
+name: Publicar página y guía
+
+# Publica en GitHub Pages solo después de un CI en verde.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paginas
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Página para médicos
+        run: |
+          ./gradlew :core:jsNodeProductionLibraryDistribution
+          cd viewer
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - name: Guía FHIR en /fhir
+        run: |
+          cd ig
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          cp -r sitio ../viewer/dist/fhir
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: viewer/dist
+
+  desplegar:
+    needs: construir
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.paginas.outputs.page_url }}
+    steps:
+      - id: paginas
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,56 @@
+name: App para Android y iPhone
+
+# A mano o con una etiqueta: compilar para iPhone gasta minutos de macOS.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android (pruebas de pantalla y APK)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Recorridos de la app
+        run: xvfb-run ./gradlew -p mobile :ui:jvmTest
+      - name: APK de depuración
+        run: ./gradlew -p mobile :android:assembleDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: chasqui-android
+          path: mobile/android/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+  iphone:
+    name: iPhone (compilar para simulador, sin firma)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Crear el proyecto de Xcode
+        run: |
+          brew install xcodegen
+          cd mobile/ios
+          xcodegen generate
+      - name: Compilar
+        run: |
+          cd mobile/ios
+          xcodebuild -project Chasqui.xcodeproj -scheme Chasqui -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build

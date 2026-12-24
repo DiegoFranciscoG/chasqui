@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups: { acciones: { patterns: ["*"] } }
+  - package-ecosystem: gradle
+    directories: [/, /mobile]
+    schedule: { interval: monthly }
+    groups: { kotlin: { patterns: ["*"] } }
+  - package-ecosystem: npm
+    directories: [/viewer, /ig]
+    schedule: { interval: monthly }
+    groups: { web: { patterns: ["*"] } }
+  - package-ecosystem: pip
+    directory: /rxmodel
+    schedule: { interval: monthly }
+    groups: { modelo: { patterns: ["*"] } }
+  - package-ecosystem: docker
+    directories: [/server, /viewer]
+    schedule: { interval: monthly }
+    groups: { imagenes: { patterns: ["*"] } }
