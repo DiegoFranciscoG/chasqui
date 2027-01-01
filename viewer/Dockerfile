@@ -1,5 +1,5 @@
 # Se construye desde la raíz del repositorio: docker build -f viewer/Dockerfile .
-FROM eclipse-temurin:21.0.13.1_2-jdk-noble AS core
+FROM eclipse-temurin:24.0.2_12-jdk-noble AS core
 WORKDIR /src
 COPY gradlew settings.gradle.kts build.gradle.kts gradle.properties ./
 COPY gradle gradle
@@ -10,7 +10,7 @@ COPY catalogs catalogs
 COPY core core
 RUN ./gradlew --no-daemon :core:jsNodeProductionLibraryDistribution
 
-FROM node:24.24.0-alpine3.25 AS build
+FROM node:26.15.1-alpine3.25 AS build
 WORKDIR /src
 COPY viewer/package.json viewer/package-lock.json viewer/
 RUN cd viewer && npm ci --ignore-scripts --no-audit --no-fund
@@ -20,7 +20,7 @@ COPY viewer viewer
 RUN cd viewer && npm run build
 
 # Sube la ficha ficticia al servidor de enlaces y termina.
-FROM node:24.24.0-alpine3.25 AS demo
+FROM node:26.15.1-alpine3.25 AS demo
 # Parches del sistema. npm y yarn vienen en la imagen base y aquí no se usan.
 RUN apk upgrade --no-cache \
   && rm -rf /usr/local/lib/node_modules /opt/yarn-* \

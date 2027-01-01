@@ -1,5 +1,5 @@
 # Se construye desde la raíz del repositorio: docker build -f server/Dockerfile .
-FROM eclipse-temurin:21.0.13.1_2-jdk-noble AS build
+FROM eclipse-temurin:24.0.2_12-jdk-noble AS build
 WORKDIR /src
 COPY gradlew settings.gradle.kts build.gradle.kts gradle.properties ./
 COPY gradle gradle
@@ -9,7 +9,7 @@ COPY conformance/build.gradle.kts conformance/
 COPY server server
 RUN ./gradlew --no-daemon :server:installDist
 
-FROM eclipse-temurin:21.0.13.1_2-jre-noble
+FROM eclipse-temurin:24.0.2_12-jre-noble
 # Parches del sistema publicados después de la imagen base.
 RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/* \
   && useradd --system --uid 10001 --no-create-home chasqui
